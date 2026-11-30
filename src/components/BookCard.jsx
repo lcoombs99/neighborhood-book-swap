@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-const BookCard = ({book}) => {
+const BookCard = ({ book, includeLink = true }) => {
   return (
     <article className="book-card">
       {book.coverImageURL ? (
@@ -16,9 +16,11 @@ const BookCard = ({book}) => {
       )}
       <h4>{book.title}</h4>
       <p>by {book.author}</p>
-      <Link to={`/browse_books/${book.id}`} className="button">
-        View Book Details
-      </Link>
+      {includeLink && (
+        <Link to={`/browse_books/${book.id}`} className="button">
+          View Book Details
+        </Link>
+      )}
     </article>
   );
 };

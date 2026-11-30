@@ -9,7 +9,7 @@ function BookDetailsPage() {
       <h1>{book.title}</h1>
       <p>By: {book.author}</p>
       <p>Status: {book.status}</p>
-      {book.status !== 'Available' ? (<button>Join Waitlist</button>) : <button>Borrow</button>}
+      {book.status !== 'Available' ? <button>Join Waitlist</button> : <button>Borrow</button>}
 
       {book.coverImageURL ? (
         <img
@@ -22,7 +22,7 @@ function BookDetailsPage() {
           No cover available
         </div>
       )}
-      <p>{book.description}</p>
+      <p className="book-description">{book.description}</p>
     </section>
   );
 }

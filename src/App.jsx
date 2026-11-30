@@ -6,10 +6,10 @@ import RootLayout from './pages/RootLayout';
 import ErrorPage from './pages/ErrorPage';
 import HomePage from './pages/HomePage';
 import AuthenticationPage from './pages/AuthenticationPage';
-import BrowseBooksPage, { booksLoader } from './pages/BrowseBooksPage';
+import BrowseBooksPage from './pages/BrowseBooksPage';
 import BookDetailsPage, { bookDetailsLoader } from './pages/BookDetailsPage';
 import BookRequestPage from './pages/BookRequestPage';
-import ProfilePage from './pages/ProfilePage';
+import ProfilePage, { userProfileLoader } from './pages/ProfilePage';
 import EditBookPage from './pages/EditBookPage';
 import AddBookPage from './pages/AddBookPage';
 
@@ -17,9 +17,11 @@ export const API_URL = 'https://neighborhood-book-swap-default-rtdb.firebaseio.c
 
 const router = createBrowserRouter([
   {
+    id: 'root',
     path: '/',
     element: <RootLayout/>,
     errorElement: <ErrorPage/>,
+    loader: booksLoader,
     children: [
       { index: true, element: <HomePage/> },
       {
@@ -28,15 +30,15 @@ const router = createBrowserRouter([
       },
       {
         path: 'profile',
-        element: <ProfilePage/>
+        element: <ProfilePage/>,
+        loader: userProfileLoader
       },
       {
         path: 'browse_books',
         children: [
           {
             index: true,
-            element: <BrowseBooksPage/>,
-            loader: booksLoader
+            element: <BrowseBooksPage/>
           },
           {
             path: 'request',
@@ -50,7 +52,6 @@ const router = createBrowserRouter([
             path: ':bookId',
             id: 'book-detail',
             loader: bookDetailsLoader,
-
             children: [
               {
                 index: true,
@@ -73,3 +74,25 @@ function App() {
 }
 
 export default App;
+
+
+export async function booksLoader() {
+  const response = await fetch(`${API_URL}/books.json`);
+
+  if (!response.ok) {
+    throw new Response(
+      JSON.stringify({ title: 'Load error', message: 'Unable to load books data' }),
+      { status: 500 }
+    );
+  } else {
+    const data = await response.json();
+
+    // convert to array
+    const booksArray = Object.entries(data || {}).map(([id, book]) => ({
+      id,
+      ...book
+    }));
+
+    return booksArray;
+  }
+}

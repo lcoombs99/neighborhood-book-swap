@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { useLoaderData } from 'react-router-dom';
-import { API_URL } from '../App.jsx';
+import { useRouteLoaderData } from 'react-router-dom';
 import BookCard from '../components/BookCard';
 import BookListFilters from '../components/BookListFilters.jsx';
 
 function BrowseBooksPage() {
-  const booksArray = useLoaderData('');
+  const booksArray = useRouteLoaderData('root');
   const [availability, setAvailability] = useState('all');
   const [genre, setGenre] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
@@ -13,7 +12,7 @@ function BrowseBooksPage() {
   // Get a list of unique genres from the books
   const genres = [...new Set(booksArray.map((book) => book.genre).filter(Boolean))];
 
-  // Apply filters
+  // filters
   const filteredBooks = booksArray.filter((book) => {
     const matchesAvailability =
       availability === 'all' || book.status === availability;
@@ -59,23 +58,3 @@ function BrowseBooksPage() {
 export default BrowseBooksPage;
 
 
-export async function booksLoader() {
-  const response = await fetch(`${API_URL}/books.json`);
-
-  if (!response.ok) {
-    throw new Response(
-      JSON.stringify({ title: 'Load error', message: 'Unable to load books data' }),
-      { status: 500 }
-    );
-  } else {
-    const data = await response.json();
-
-    // convert to array
-    const booksArray = Object.entries(data || {}).map(([id, book]) => ({
-      id,
-      ...book
-    }));
-
-    return booksArray;
-  }
-}
