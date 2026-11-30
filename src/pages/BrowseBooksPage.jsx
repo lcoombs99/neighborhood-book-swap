@@ -5,8 +5,7 @@ import BookCard from '../components/BookCard';
 import BookListFilters from '../components/BookListFilters.jsx';
 
 function BrowseBooksPage() {
-  const booksArray = useLoaderData();
-
+  const booksArray = useLoaderData('');
   const [availability, setAvailability] = useState('all');
   const [genre, setGenre] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
@@ -65,7 +64,7 @@ export async function booksLoader() {
 
   if (!response.ok) {
     throw new Response(
-      JSON.stringify({ title: 'Load error', message: 'Unable to load property data' }),
+      JSON.stringify({ title: 'Load error', message: 'Unable to load books data' }),
       { status: 500 }
     );
   } else {

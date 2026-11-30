@@ -49,12 +49,12 @@ const router = createBrowserRouter([
           {
             path: ':bookId',
             id: 'book-detail',
+            loader: bookDetailsLoader,
 
             children: [
               {
                 index: true,
-                element: <BookDetailsPage/>,
-                loader: bookDetailsLoader,
+                element: <BookDetailsPage/>
               },
               {
                 path: 'edit',

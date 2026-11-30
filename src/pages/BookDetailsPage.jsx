@@ -1,8 +1,8 @@
-import { useLoaderData } from 'react-router-dom';
+import { useRouteLoaderData } from 'react-router-dom';
 import { API_URL } from '../App.jsx';
 
 function BookDetailsPage() {
-  const book = useLoaderData();
+  const book = useRouteLoaderData("book-detail");
 
   return (
     <section>
@@ -37,7 +37,7 @@ export async function bookDetailsLoader({ params }) {
   if (!response.ok) {
     throw new Response(
       JSON.stringify({
-        title: 'Unable to load book',
+        title: 'Load Error',
         message: 'Something went wrong while retrieving this book.'
       }),
       { status: 500 }
