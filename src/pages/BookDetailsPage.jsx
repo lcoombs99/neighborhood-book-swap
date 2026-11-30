@@ -29,6 +29,7 @@ function BookDetailsPage() {
 
 export default BookDetailsPage;
 
+// BOOK DETAILS LOADER
 export async function bookDetailsLoader({ params }) {
   const response = await fetch(
     `${API_URL}/books/${params.bookId}.json`

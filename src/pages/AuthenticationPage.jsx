@@ -8,6 +8,7 @@ function AuthenticationPage() {
   const [password, setPassword] = useState('');
 
 // TODO:  Form only. no actions or authentication
+
   return (
     <section className="auth-section">
       <div className="auth-header">

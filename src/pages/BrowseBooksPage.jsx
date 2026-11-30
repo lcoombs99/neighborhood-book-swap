@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useRouteLoaderData } from 'react-router-dom';
+import { Link, useRouteLoaderData } from 'react-router-dom';
 import BookCard from '../components/BookCard';
 import BookListFilters from '../components/BookListFilters.jsx';
 
@@ -51,6 +51,15 @@ function BrowseBooksPage() {
       ) : (
         <p>No books match your filters. Try changing your search.</p>
       )}
+
+      <hr/>
+
+      <div className="browse-actions">
+        <p>Have a book you'd like to share with the community?</p>
+        <Link to="/browse_books/add" className="button">
+          + Add a Book
+        </Link>
+      </div>
     </section>
   );
 }

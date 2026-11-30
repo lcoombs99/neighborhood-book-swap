@@ -350,7 +350,7 @@ select:focus {
 }
 
 
-/* ---------- Authentication page ---------- */
+/* ---------- Authentication Page ---------- */
 
 .auth-section {
   max-width: 480px;
@@ -460,6 +460,8 @@ select:focus {
     padding: 1.75rem;
   }
 }
+
+/* ---------- Profile Page ---------- */
 
 .profile-page {
   max-width: 850px;
@@ -594,4 +596,63 @@ p.book-description {
   font-style: italic;
   font-size: 0.9rem;
   color: #596574;
+}
+
+/* ---------- Add Book Page ---------- */
+
+
+.add-book-page {
+  max-width: 650px;
+  margin: 2rem auto;
+}
+
+.add-book-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.add-book-header p {
+  margin: 0 auto;
+}
+
+.add-book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.add-book-form .form-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.add-book-form label {
+  font-weight: 600;
+  color: #26394a;
+}
+
+.add-book-form input,
+.add-book-form select,
+.add-book-form textarea {
+  width: 100%;
+  max-width: none;
+  padding: 0.85rem 1rem;
+}
+
+.add-book-form textarea {
+  resize: vertical;
+}
+
+.add-book-form .form-action {
+  margin-top: 0.5rem;
+}
+
+.add-book-form button {
+  width: 100%;
+}
+
+.form-error {
+  color: #b42318;
+  font-weight: 600;
 }

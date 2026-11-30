@@ -11,7 +11,7 @@ import BookDetailsPage, { bookDetailsLoader } from './pages/BookDetailsPage';
 import BookRequestPage from './pages/BookRequestPage';
 import ProfilePage, { userProfileLoader } from './pages/ProfilePage';
 import EditBookPage from './pages/EditBookPage';
-import AddBookPage from './pages/AddBookPage';
+import AddBookPage, { addBookAction } from './pages/AddBookPage';
 
 export const API_URL = 'https://neighborhood-book-swap-default-rtdb.firebaseio.com/';
 
@@ -46,7 +46,8 @@ const router = createBrowserRouter([
           },
           {
             path: 'add',
-            element: <AddBookPage/>
+            element: <AddBookPage/>,
+            action: addBookAction
           },
           {
             path: ':bookId',
@@ -76,6 +77,7 @@ function App() {
 export default App;
 
 
+// BOOKS LOADER
 export async function booksLoader() {
   const response = await fetch(`${API_URL}/books.json`);
 

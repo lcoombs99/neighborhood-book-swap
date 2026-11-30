@@ -82,6 +82,7 @@ function ProfilePage() {
 
 export default ProfilePage;
 
+// USER PROFILE LOADER
 export async function userProfileLoader() {
   // TODO: authenticate user
   // get logged in user's id
