@@ -1,49 +1,50 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
-import { useState } from 'react'
-import './App.css'
+import './App.css';
 
 import RootLayout from './pages/RootLayout';
 import ErrorPage from './pages/ErrorPage';
 import HomePage from './pages/HomePage';
-import Authenticationpage from './pages/AuthenticationPage';
-import BrowseBooksPage from './pages/BrowseBooksPage';
-import BookDetailsPage from './pages/BookDetailsPage';
+import AuthenticationPage from './pages/AuthenticationPage';
+import BrowseBooksPage, { booksLoader } from './pages/BrowseBooksPage';
+import BookDetailsPage, { bookDetailsLoader } from './pages/BookDetailsPage';
 import BookRequestPage from './pages/BookRequestPage';
 import ProfilePage from './pages/ProfilePage';
 import EditBookPage from './pages/EditBookPage';
 import AddBookPage from './pages/AddBookPage';
 
+export const API_URL = 'https://neighborhood-book-swap-default-rtdb.firebaseio.com/';
+
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <RootLayout />,
-    errorElement: <ErrorPage />,
+    element: <RootLayout/>,
+    errorElement: <ErrorPage/>,
     children: [
-      { index: true, element: <HomePage /> },
+      { index: true, element: <HomePage/> },
       {
         path: 'authentication',
-        element: <Authenticationpage />,
+        element: <AuthenticationPage/>
       },
       {
         path: 'profile',
-        element: <ProfilePage />
+        element: <ProfilePage/>
       },
       {
         path: 'browse_books',
         children: [
           {
             index: true,
-            element: <BrowseBooksPage />
-
+            element: <BrowseBooksPage/>,
+            loader: booksLoader
           },
           {
             path: 'request',
-            element: <BookRequestPage />
+            element: <BookRequestPage/>
           },
           {
             path: 'add',
-            element: <AddBookPage />
+            element: <AddBookPage/>
           },
           {
             path: ':bookId',
@@ -52,23 +53,23 @@ const router = createBrowserRouter([
             children: [
               {
                 index: true,
-                element: <BookDetailsPage />
-
+                element: <BookDetailsPage/>,
+                loader: bookDetailsLoader,
               },
               {
                 path: 'edit',
-                element: <EditBookPage />
+                element: <EditBookPage/>
               }
             ] //end of Book-detail children
-          },
-        ], //end of browse_books children
-      },
-    ],//end of RootLayout children
-  },
+          }
+        ] //end of browse_books children
+      }
+    ]//end of RootLayout children
+  }
 ]);
 
 function App() {
-  return <RouterProvider router={router} />;
+  return <RouterProvider router={router}/>;
 }
 
 export default App;

@@ -9,8 +9,13 @@ function RootLayout() {
     <>
       <MainNavigation />
       <main>
-        {navigation.state === 'loading' && <p>Loading...</p>}
         <Outlet />
+        {navigation.state === 'loading' && (
+          <div className="loading-overlay">
+            <div className="loading-spinner"></div>
+            <p>Loading books...</p>
+          </div>
+        )}
       </main>
     </>
   );
