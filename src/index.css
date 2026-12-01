@@ -138,7 +138,11 @@ button:hover:not(:disabled) {
 }
 
 button:disabled {
+  background-color: #d6d6d6;
+  color: #777;
   cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
 }
 
 /* Links inside buttons, if used */

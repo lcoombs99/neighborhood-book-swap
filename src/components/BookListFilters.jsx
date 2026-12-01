@@ -18,7 +18,7 @@ function BookListFilters({ availability, setAvailability, genre, setGenre, searc
       >
         <option value="all">All Availability</option>
         <option value="Available">Available</option>
-        <option value="Reserved">Reserved</option>
+        {/*<option value="Reserved">Reserved</option>*/}
         <option value="Borrowed">Borrowed</option>
       </select>
 

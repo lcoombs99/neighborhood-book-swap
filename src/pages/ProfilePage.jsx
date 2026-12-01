@@ -37,8 +37,8 @@ function ProfilePage() {
           </div>
 
           <div className={styles.profileStat}>
-            <span>0</span>
-            <p>Books Reserved</p>
+            <span>{favoriteBooks.length || 0}</span>
+            <p>Books Favorited</p>
           </div>
         </div>
       </div>

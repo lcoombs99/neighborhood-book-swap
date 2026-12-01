@@ -15,6 +15,7 @@ import { addBookAction } from './actions/addBookAction.js';
 import { bookDetailsLoader } from './loaders/bookDetailsLoader.js';
 import { deleteBookAction } from './actions/deleteBookAction.js';
 import { editBookAction } from './actions/editBookAction.js';
+import { booksLoader } from './loaders/booksLoader.js';
 
 export const API_URL = 'https://neighborhood-book-swap-default-rtdb.firebaseio.com/';
 
@@ -80,26 +81,3 @@ function App() {
 }
 
 export default App;
-
-
-// BOOKS LOADER
-export async function booksLoader() {
-  const response = await fetch(`${API_URL}/books.json`);
-
-  if (!response.ok) {
-    throw new Response(
-      JSON.stringify({ title: 'Load error', message: 'Unable to load books data' }),
-      { status: 500 }
-    );
-  } else {
-    const data = await response.json();
-
-    // convert to array
-    const booksArray = Object.entries(data || {}).map(([id, book]) => ({
-      id,
-      ...book
-    }));
-
-    return booksArray;
-  }
-}

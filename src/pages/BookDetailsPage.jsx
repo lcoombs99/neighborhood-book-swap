@@ -8,15 +8,16 @@ function BookDetailsPage() {
 
   const statusClasses = {
     Available: styles.available,
-    Borrowed: styles.borrowed,
-    Reserved: styles.reserved
+    Borrowed: styles.borrowed
+    // Reserved: styles.reserved
   };
 
   // TODO: Connect to authenticated user favorites.
 
-  // TODO: Connect Borrow / Waitlist functionality.
+  // TODO: Connect Borrow  functionality.
 
   // TODO: Add review submission functionality.
+
   const statusClass = statusClasses[book.status] || '';
 
   return (
@@ -67,15 +68,12 @@ function BookDetailsPage() {
           </p>
 
           <div className={styles.borrowSection}>
-            {book.status === 'Available' ? (
-              <button type="button">
-                Borrow
-              </button>
-            ) : (
-              <button type="button">
-                Join Waitlist
-              </button>
-            )}
+            <button
+              type="button"
+              disabled={book.status !== 'Available'}
+            >
+              {book.status === 'Available' ? 'Borrow' : "Borrow"}
+            </button>
           </div>
 
         </div>

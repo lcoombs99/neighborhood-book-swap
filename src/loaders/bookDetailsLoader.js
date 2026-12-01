@@ -1,4 +1,3 @@
-// BOOK DETAILS LOADER
 import { API_URL } from '../App.jsx';
 
 export async function bookDetailsLoader({ params }) {
