@@ -13,11 +13,10 @@ import AddBookPage from './pages/AddBookPage';
 import { userProfileLoader } from './loaders/userProfileLoader.js';
 import { addBookAction } from './actions/addBookAction.js';
 import { bookDetailsLoader } from './loaders/bookDetailsLoader.js';
-import { deleteBookAction } from './actions/deleteBookAction.js';
 import { editBookAction } from './actions/editBookAction.js';
 import { booksLoader } from './loaders/booksLoader.js';
+import { bookDetailsAction } from './actions/bookDetailsAction.js';
 
-export const API_URL = 'https://neighborhood-book-swap-default-rtdb.firebaseio.com/';
 
 const router = createBrowserRouter([
   {
@@ -61,7 +60,7 @@ const router = createBrowserRouter([
               {
                 index: true,
                 element: <BookDetailsPage/>,
-                action: deleteBookAction
+                action: bookDetailsAction
               },
               {
                 path: 'edit',

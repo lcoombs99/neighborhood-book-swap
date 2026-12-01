@@ -1,10 +1,12 @@
-import { Form, Link, useNavigation, useRouteLoaderData } from 'react-router-dom';
+import { Form, Link, useFetcher, useNavigation, useRouteLoaderData } from 'react-router-dom';
 import styles from './BookDetailsPage.module.css';
+import { REMOVE_THIS_USER } from '../utils/constants.js';
 
 function BookDetailsPage() {
   const book = useRouteLoaderData('book-detail');
   const navigation = useNavigation();
   const isDeleting = navigation.state === 'submitting';
+  const fetcher = useFetcher();
 
   const statusClasses = {
     Available: styles.available,
@@ -34,6 +36,7 @@ function BookDetailsPage() {
         </span>
       </div>
 
+      {/* TODO: Authentication - verify user before allowing */}
       <div className={styles.favoriteSection}>
         <button type="button" className={styles.favoriteButton}>
           ♡ Add to Favorites
@@ -67,19 +70,46 @@ function BookDetailsPage() {
             {book.description || 'No description provided.'}
           </p>
 
+          {/* TODO: Authentication - verify user before allowing/displaying */}
+          {/* TODO: REMOVE Hard coded REMOVE ME USER */}
           <div className={styles.borrowSection}>
-            <button
-              type="button"
-              disabled={book.status !== 'Available'}
-            >
-              {book.status === 'Available' ? 'Borrow' : "Borrow"}
-            </button>
+            {book.status === 'Available' ? (
+              <fetcher.Form method="post">
+                <input type="hidden" name="intent" value="borrow" />
+
+                <button
+                  type="submit"
+                  disabled={fetcher.state !== 'idle'}
+                >
+                  {fetcher.state === 'submitting' ? 'Borrowing...' : 'Borrow'}
+                </button>
+              </fetcher.Form>
+            ) : book.currentBorrowerId === REMOVE_THIS_USER ? (
+              <fetcher.Form method="post">
+                <input type="hidden" name="intent" value="return" />
+
+                <button
+                  type="submit"
+                  disabled={fetcher.state !== 'idle'}
+                >
+                  {fetcher.state === 'submitting' ? 'Returning...' : 'Return Book'}
+                </button>
+              </fetcher.Form>
+            ) : (
+              <button type="button" disabled>
+                Currently Unavailable
+              </button>
+            )}
+
+            {fetcher.data?.message && (
+              <p>{fetcher.data.message}</p>
+            )}
           </div>
 
         </div>
       </div>
 
-      {/* Add Review */}
+      {/* TODO: Authentication - verify user before allowing/displaying */}
       <div className={styles.reviewActions}>
         <h3>Have you read this book?</h3>
         <p>Share your thoughts with the community!</p>
@@ -89,8 +119,7 @@ function BookDetailsPage() {
         </button>
       </div>
 
-      {/* Edit / Delete Actions */}
-      {/* TODO: Hide these buttons unless the user owns the book. */}
+      {/* TODO: Authentication - verify user before allowing/displaying */}
       <div className={styles.bookActions}>
 
         <Link to="edit" className={styles.editButton}>
@@ -107,6 +136,8 @@ function BookDetailsPage() {
             }
           }}
         >
+          <input type="hidden" name="intent" value="delete" />
+
           <button type="submit" disabled={isDeleting}>
             {isDeleting ? 'Deleting...' : 'Delete Book'}
           </button>

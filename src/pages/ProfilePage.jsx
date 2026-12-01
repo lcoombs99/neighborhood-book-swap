@@ -1,18 +1,18 @@
+
 import { Link, useLoaderData, useRouteLoaderData } from 'react-router-dom';
 import BookCard from '../components/BookCard.jsx';
+import useUserBooks from '../hooks/useUserBooks.js';
 import styles from './ProfilePage.module.css';
 
 function ProfilePage() {
   const books = useRouteLoaderData('root');
   const user = useLoaderData();
 
-  const favoriteIds = Object.values(user.favorites || {});
-
-  const favoriteBooks = books.filter(book =>
-    favoriteIds.includes(book.id)
-  );
-
-  const waitlist = [];
+  const {
+    borrowedBooks,
+    favoriteBooks,
+    stats
+  } = useUserBooks(books, user);
 
   return (
     <section className={styles.profilePage}>
@@ -27,20 +27,40 @@ function ProfilePage() {
 
         <div className={styles.profileStats}>
           <div className={styles.profileStat}>
-            <span>0</span>
-            <p>Books Shared</p>
+            <span>{stats.favorites}</span>
+            <p>Favorites</p>
           </div>
 
           <div className={styles.profileStat}>
-            <span>0</span>
-            <p>Books Borrowed</p>
+            <span>{stats.booksShared}</span>
+            <p>Shared</p>
           </div>
 
           <div className={styles.profileStat}>
-            <span>{favoriteBooks.length || 0}</span>
-            <p>Books Favorited</p>
+            <span>{stats.booksBorrowed}</span>
+            <p>Borrowed</p>
           </div>
+
         </div>
+      </div>
+
+      <div className={styles.profileSection}>
+        <h3>My Borrowed Books</h3>
+
+        {borrowedBooks.length > 0 ? (
+          <div className={styles.favoriteBooksGrid}>
+            {borrowedBooks.map((book) => (
+              <BookCard
+                key={book.id}
+                book={book}
+                includeLink={false}
+                compact={true}
+              />
+            ))}
+          </div>
+        ) : (
+          <p>You aren't currently borrowing any books.</p>
+        )}
       </div>
 
       <div className={styles.profileSection}>
@@ -60,30 +80,10 @@ function ProfilePage() {
         ) : (
           <p>You haven't added any favorite books yet.</p>
         )}
-
-      </div>
-
-      <div className={styles.profileSection}>
-        <h3>My Waitlist</h3>
-
-        {waitlist.length > 0 ? (
-          <div className={styles.favoriteBooksGrid}>
-            {waitlist.map((book) => (
-              <BookCard
-                key={book.id}
-                book={book}
-                includeLink={false}
-                compact={true}
-              />
-            ))}
-          </div>
-        ) : (
-          <p>You are not waiting for any books.</p>
-        )}
       </div>
 
       <div className={styles.profileActions}>
-        <Link to="/browse_books/add" >
+        <Link to="/browse_books/add">
           Add a Book
         </Link>
         <Link to="/browse_books" className={styles.secondary}>

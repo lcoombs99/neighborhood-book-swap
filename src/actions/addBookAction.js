@@ -1,6 +1,6 @@
 // ADD BOOK ACTION
 import { redirect } from 'react-router-dom';
-import { API_URL } from '../App.jsx';
+import { API_URL, REMOVE_THIS_USER } from '../utils/constants.js';
 
 export async function addBookAction({ request }) {
   const formData = await request.formData();
@@ -16,7 +16,7 @@ export async function addBookAction({ request }) {
     coverImageURL: formData.get('coverImageURL')?.trim() || '',
     condition: formData.get('condition'),
     status: 'Available',
-    addedBy: localStorage.getItem('userId') || 'guest' // TODO: get logged in user info
+    addedBy: localStorage.getItem('userId') || REMOVE_THIS_USER // TODO: REPLACE WITH REAL USER INFO
   };
 
   if (!bookData.title || !bookData.author || !bookData.genre) {

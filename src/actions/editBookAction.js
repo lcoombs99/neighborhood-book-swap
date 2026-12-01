@@ -1,5 +1,5 @@
-import { API_URL } from '../App.jsx';
 import { redirect } from 'react-router-dom';
+import { API_URL } from '../utils/constants.js';
 
 export async function editBookAction({ request, params }) {
   const formData = await request.formData();

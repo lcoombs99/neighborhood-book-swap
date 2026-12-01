@@ -1,4 +1,4 @@
-import { API_URL } from '../App.jsx';
+import { API_URL } from '../utils/constants.js';
 
 export async function booksLoader() {
   const response = await fetch(`${API_URL}/books.json`);

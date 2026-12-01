@@ -1,10 +1,10 @@
-import { API_URL } from '../App.jsx';
+import { API_URL, REMOVE_THIS_USER } from '../utils/constants.js';
 
 export async function userProfileLoader() {
   // TODO: authenticate user
   // TODO: replace hard coded 'user001' with actual userId
   const response = await fetch(
-    `${API_URL}/users/user001.json`
+    `${API_URL}/users/${REMOVE_THIS_USER}.json`
   );
 
   if (response.status === 401) {
