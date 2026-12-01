@@ -1,0 +1,215 @@
+
+/* Main page */
+.bookDetails {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 3px 10px var(--color-shadow);
+}
+
+/* Book header */
+.bookDetailsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.bookDetailsHeader h1 {
+    margin-bottom: 0.25rem;
+}
+
+.bookAuthor {
+    margin-top: 0;
+}
+
+/* Availability status */
+.statusBadge {
+    display: inline-block;
+    padding: 0.45rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.available {
+    background-color: var(--color-status-available-bg);
+    color: var(--color-status-available-text);
+}
+
+.borrowed {
+    background-color: var(--color-status-borrowed-bg);
+    color: var(--color-status-borrowed-text);
+}
+
+.reserved {
+    background-color: var(--color-status-reserved-bg);
+    color: var(--color-status-reserved-text);
+}
+
+/* Favorites */
+.favoriteSection {
+    margin-bottom: 1.5rem;
+    text-align: right;
+}
+
+.favoriteButton {
+    background: transparent;
+    color: var(--color-favorite);
+    border: 1px solid var(--color-favorite);
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.favoriteButton:hover:not(:disabled) {
+    background: var(--color-favorite-hover);
+    transform: none;
+}
+
+/* Book information layout */
+.bookDetailsContent {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.bookInformation {
+    flex: 1;
+}
+
+.bookInformation h3 {
+    color: var(--color-navy);
+    margin-top: 1.5rem;
+}
+
+.bookMetadata {
+    padding: 1rem;
+    background-color: var(--color-background);
+    border-radius: 8px;
+}
+
+.bookMetadata p {
+    margin: 0.4rem 0;
+}
+
+.bookCover {
+    width: 180px;
+    max-width: 40%;
+    height: auto;
+    max-height: 270px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px var(--color-image-shadow);
+}
+
+.bookCoverPlaceholder {
+    width: 180px;
+    max-width: 40%;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-placeholder);
+    color: var(--color-text-secondary);
+    border-radius: 6px;
+    text-align: center;
+    padding: 1rem;
+}
+
+.bookDescription {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+/* Borrow / waitlist */
+.borrowSection {
+    margin-top: 1.5rem;
+}
+
+/* Review section */
+.reviewActions {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--color-background);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.reviewActions h3 {
+    color: var(--color-navy);
+    margin-top: 0;
+}
+
+.reviewActions p {
+    margin-bottom: 1rem;
+}
+
+/* Edit / delete actions */
+.bookActions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.editButton {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-sage);
+    color: var(--color-text-light);
+    border-radius: 7px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.editButton:hover {
+    background: var(--color-sage-dark);
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .bookDetails {
+        padding: 1.25rem;
+    }
+
+    .bookDetailsHeader {
+        flex-direction: column;
+    }
+
+    .bookDetailsContent {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .bookCover,
+    .bookCoverPlaceholder {
+        max-width: 100%;
+    }
+
+    .bookInformation {
+        width: 100%;
+    }
+
+    .bookActions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bookActions > * {
+        width: 100%;
+        text-align: center;
+    }
+}

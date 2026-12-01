@@ -1,53 +1,80 @@
-import { API_URL } from '../App.jsx';
-import { useLoaderData, Link, useRouteLoaderData } from 'react-router-dom';
+
+import { Link, useLoaderData, useRouteLoaderData } from 'react-router-dom';
 import BookCard from '../components/BookCard.jsx';
+import useUserBooks from '../hooks/useUserBooks.js';
+import styles from './ProfilePage.module.css';
 
 function ProfilePage() {
   const books = useRouteLoaderData('root');
   const user = useLoaderData();
 
-  const favoriteIds = Object.values(user.favorites || {});
-
-  const favoriteBooks = books.filter(book =>
-    favoriteIds.includes(book.id)
-  );
-
-  const waitlist = [];
+  const {
+    borrowedBooks,
+    favoriteBooks,
+    stats
+  } = useUserBooks(books, user);
 
   return (
-    <section className="profile-page">
-      <div className="profile-header">
+    <section className={styles.profilePage}>
+      <div className={styles.profileHeader}>
         <h1>My Profile</h1>
         <h2>{user.displayName}</h2>
         <p>{user.email}</p>
       </div>
 
-      <div className="profile-section">
+      <div className={styles.profileSection}>
         <h3>My Book Activity</h3>
-        <div className="profile-stats">
-          <div className="profile-stat">
-            <span>{favoriteIds.length}</span>
+
+        <div className={styles.profileStats}>
+          <div className={styles.profileStat}>
+            <span>{stats.favorites}</span>
             <p>Favorites</p>
           </div>
 
-          <div className="profile-stat">
-            <span>0</span>
-            <p>Books Borrowed</p>
+          <div className={styles.profileStat}>
+            <span>{stats.booksShared}</span>
+            <p>Shared</p>
           </div>
 
-          <div className="profile-stat">
-            <span>0</span>
-            <p>Books Reserved</p>
+          <div className={styles.profileStat}>
+            <span>{stats.booksBorrowed}</span>
+            <p>Borrowed</p>
           </div>
+
         </div>
       </div>
 
-      <div className="profile-section">
+      <div className={styles.profileSection}>
+        <h3>My Borrowed Books</h3>
+
+        {borrowedBooks.length > 0 ? (
+          <div className={styles.favoriteBooksGrid}>
+            {borrowedBooks.map((book) => (
+              <BookCard
+                key={book.id}
+                book={book}
+                includeLink={false}
+                compact={true}
+              />
+            ))}
+          </div>
+        ) : (
+          <p>You aren't currently borrowing any books.</p>
+        )}
+      </div>
+
+      <div className={styles.profileSection}>
         <h3>My Favorites</h3>
+
         {favoriteBooks.length > 0 ? (
-          <div className="favorite-books-grid">
+          <div className={styles.favoriteBooksGrid}>
             {favoriteBooks.map((book) => (
-              <BookCard key={book.id} book={book} includeLink={false} />
+              <BookCard
+                key={book.id}
+                book={book}
+                includeLink={false}
+                compact={true}
+              />
             ))}
           </div>
         ) : (
@@ -55,24 +82,11 @@ function ProfilePage() {
         )}
       </div>
 
-      <div className="profile-section">
-        <h3>My Waitlist</h3>
-        {waitlist.length > 0 ? (
-          <div className="favorite-books-grid">
-            {waitlist.map((book) => (
-              <BookCard key={book.id} book={book} includeLink={false} />
-            ))}
-          </div>
-        ) : (
-          <p>You are not waiting for any books.</p>
-        )}
-      </div>
-
-      <div className="profile-actions">
-        <Link to="/browse_books/add" className="button">
+      <div className={styles.profileActions}>
+        <Link to="/browse_books/add">
           Add a Book
         </Link>
-        <Link to="/browse_books" className="button button-secondary">
+        <Link to="/browse_books" className={styles.secondary}>
           Browse Books
         </Link>
       </div>
@@ -81,45 +95,3 @@ function ProfilePage() {
 }
 
 export default ProfilePage;
-
-// USER PROFILE LOADER
-export async function userProfileLoader() {
-  // TODO: authenticate user
-  // get logged in user's id
-  const response = await fetch(
-    `${API_URL}/users/user001.json`
-  );
-
-  if (response.status === 401) {
-    throw new Response(
-      JSON.stringify({
-        title: 'Unauthorized',
-        message: 'Something went wrong while retrieving this user.'
-      }),
-      { status: 500 }
-    );
-  }
-  if (!response.ok) {
-    throw new Response(
-      JSON.stringify({
-        title: 'Load Error',
-        message: 'Something went wrong while retrieving this user.'
-      }),
-      { status: 500 }
-    );
-  }
-
-  const data = await response.json();
-
-  if (!data) {
-    throw new Response(
-      JSON.stringify({
-        title: 'User not found',
-        message: 'This user may not exist.'
-      }),
-      { status: 404 }
-    );
-  }
-
-  return data;
-}

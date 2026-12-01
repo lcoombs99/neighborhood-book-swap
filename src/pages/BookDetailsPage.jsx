@@ -1,61 +1,152 @@
-import { useRouteLoaderData } from 'react-router-dom';
-import { API_URL } from '../App.jsx';
+import { Form, Link, useFetcher, useNavigation, useRouteLoaderData } from 'react-router-dom';
+import styles from './BookDetailsPage.module.css';
+import { REMOVE_THIS_USER } from '../utils/constants.js';
 
 function BookDetailsPage() {
-  const book = useRouteLoaderData("book-detail");
+  const book = useRouteLoaderData('book-detail');
+  const navigation = useNavigation();
+  const isDeleting = navigation.state === 'submitting';
+  const fetcher = useFetcher();
+
+  const statusClasses = {
+    Available: styles.available,
+    Borrowed: styles.borrowed
+    // Reserved: styles.reserved
+  };
+
+  // TODO: Connect to authenticated user favorites.
+
+  // TODO: Connect Borrow  functionality.
+
+  // TODO: Add review submission functionality.
+
+  const statusClass = statusClasses[book.status] || '';
 
   return (
-    <section>
-      <h1>{book.title}</h1>
-      <p>By: {book.author}</p>
-      <p>Status: {book.status}</p>
-      {book.status !== 'Available' ? <button>Join Waitlist</button> : <button>Borrow</button>}
+    <section className={styles.bookDetails}>
 
-      {book.coverImageURL ? (
-        <img
-          src={book.coverImageURL}
-          alt={`Cover of ${book.title}`}
-          className="book-cover"
-        />
-      ) : (
-        <div className="book-cover-placeholder">
-          No cover available
+      <div className={styles.bookDetailsHeader}>
+        <div>
+          <h1>{book.title}</h1>
+          <p className={styles.bookAuthor}>By: {book.author}</p>
         </div>
-      )}
-      <p className="book-description">{book.description}</p>
+
+        <span className={`${styles.statusBadge} ${statusClass}`}>
+          {book.status}
+        </span>
+      </div>
+
+      {/* TODO: Authentication - verify user before allowing */}
+      <div className={styles.favoriteSection}>
+        <button type="button" className={styles.favoriteButton}>
+          ♡ Add to Favorites
+        </button>
+      </div>
+
+      <div className={styles.bookDetailsContent}>
+
+        {book.coverImageURL ? (
+          <img
+            src={book.coverImageURL}
+            alt={`Cover of ${book.title}`}
+            className={styles.bookCover}
+          />
+        ) : (
+          <div className={styles.bookCoverPlaceholder}>
+            No cover available
+          </div>
+        )}
+
+        <div className={styles.bookInformation}>
+
+          <div className={styles.bookMetadata}>
+            <p><strong>Genre:</strong> {book.genre}</p>
+            <p><strong>Condition:</strong> {book.condition}</p>
+          </div>
+
+          <h3>About This Book</h3>
+
+          <p className={styles.bookDescription}>
+            {book.description || 'No description provided.'}
+          </p>
+
+          {/* TODO: Authentication - verify user before allowing/displaying */}
+          {/* TODO: REMOVE Hard coded REMOVE ME USER */}
+          <div className={styles.borrowSection}>
+            {book.status === 'Available' ? (
+              <fetcher.Form method="post">
+                <input type="hidden" name="intent" value="borrow" />
+
+                <button
+                  type="submit"
+                  disabled={fetcher.state !== 'idle'}
+                >
+                  {fetcher.state === 'submitting' ? 'Borrowing...' : 'Borrow'}
+                </button>
+              </fetcher.Form>
+            ) : book.currentBorrowerId === REMOVE_THIS_USER ? (
+              <fetcher.Form method="post">
+                <input type="hidden" name="intent" value="return" />
+
+                <button
+                  type="submit"
+                  disabled={fetcher.state !== 'idle'}
+                >
+                  {fetcher.state === 'submitting' ? 'Returning...' : 'Return Book'}
+                </button>
+              </fetcher.Form>
+            ) : (
+              <button type="button" disabled>
+                Currently Unavailable
+              </button>
+            )}
+
+            {fetcher.data?.message && (
+              <p>{fetcher.data.message}</p>
+            )}
+          </div>
+
+        </div>
+      </div>
+
+      {/* TODO: Authentication - verify user before allowing/displaying */}
+      <div className={styles.reviewActions}>
+        <h3>Have you read this book?</h3>
+        <p>Share your thoughts with the community!</p>
+
+        <button type="button">
+          + Add a Review
+        </button>
+      </div>
+
+      {/* TODO: Authentication - verify user before allowing/displaying */}
+      <div className={styles.bookActions}>
+
+        <Link to="edit" className={styles.editButton}>
+          Edit Book
+        </Link>
+
+        <Form
+          method="delete"
+          onSubmit={(event) => {
+            if (
+              !window.confirm(`Are you sure you want to delete "${book.title}"?`)
+            ) {
+              event.preventDefault();
+            }
+          }}
+        >
+          <input type="hidden" name="intent" value="delete" />
+
+          <button type="submit" disabled={isDeleting}>
+            {isDeleting ? 'Deleting...' : 'Delete Book'}
+          </button>
+        </Form>
+
+      </div>
+
     </section>
   );
 }
 
 export default BookDetailsPage;
-
-// BOOK DETAILS LOADER
-export async function bookDetailsLoader({ params }) {
-  const response = await fetch(
-    `${API_URL}/books/${params.bookId}.json`
-  );
-
-  if (!response.ok) {
-    throw new Response(
-      JSON.stringify({
-        title: 'Load Error',
-        message: 'Something went wrong while retrieving this book.'
-      }),
-      { status: 500 }
-    );
-  }
-
-  const data = await response.json();
-
-  if (!data) {
-    throw new Response(
-      JSON.stringify({
-        title: 'Book not found',
-        message: 'This book may have been removed.'
-      }),
-      { status: 404 }
-    );
-  }
-
-  return data;
-}

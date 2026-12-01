@@ -1,0 +1,81 @@
+/* Main browse page section */
+.browsePage {
+    /*background-color: #fff;*/
+    background-color: var(--color-surface);
+    /*border: 1px solid #e8e5dc;*/
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    /*box-shadow: 0 3px 10px rgba(38, 57, 74, 0.06);*/
+    box-shadow: 0 3px 10px var(--color-shadow);
+}
+
+/* Page heading */
+.pageTitle {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin-bottom: 0.75rem;
+}
+
+/* Paragraphs within the page */
+.browsePage p {
+    max-width: 650px;
+}
+
+/* Book grid */
+/* desktop: 4 columns */
+.bookList {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+/* tablet: 2 columns */
+@media (max-width: 900px) {
+    .bookList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* mobile: 1 column */
+@media (max-width: 450px) {
+    .bookList {
+        grid-template-columns: 1fr;
+    }
+}
+
+/*  and smaller screens/phone */
+@media (max-width: 600px) {
+    .browsePage {
+        padding: 1.25rem;
+    }
+}
+
+/* browse actions (buttons) */
+.browseActions {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    /*border-top: 1px solid #e8e5dc;*/
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* add book link */
+.addBookLink {
+    display: inline-block;
+    /*background-color: #718d78;*/
+    background-color: var(--color-sage);
+    color: var(--color-surface);
+    padding: 0.75rem 1.25rem;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.addBookLink:hover {
+    /*background-color: #596f5e;*/
+    background-color: var(--color-sage-dark);
+}
