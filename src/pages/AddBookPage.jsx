@@ -1,5 +1,6 @@
 import { Form, Link, useActionData, useNavigation } from 'react-router-dom';
 import { conditions, genres } from '../data/bookOptions';
+import styles from './AddBookPage.module.css';
 
 function AddBookPage() {
   const navigation = useNavigation();
@@ -7,15 +8,15 @@ function AddBookPage() {
   const isSubmitting = navigation.state === 'submitting';
 
   return (
-    <section className="add-book-page">
-      <div className="add-book-header">
+    <section className={styles.addBookPage}>
+      <div className={styles.addBookHeader}>
         <h1>Share a Book</h1>
         <p>Add a book to your neighborhood's collection!</p>
       </div>
 
-      <Form method="POST" className="add-book-form">
+      <Form method="POST" className={styles.addBookForm}>
 
-        <div className="form-control">
+        <div className={styles.formControl}>
           <label htmlFor="title">Book Title</label>
           <input
             type="text"
@@ -26,7 +27,7 @@ function AddBookPage() {
           />
         </div>
 
-        <div className="form-control">
+        <div className={styles.formControl}>
           <label htmlFor="author">Author</label>
           <input
             type="text"
@@ -37,7 +38,7 @@ function AddBookPage() {
           />
         </div>
 
-        <div className="form-control">
+        <div className={styles.formControl}>
           <label htmlFor="genre">Genre</label>
           <select
             id="genre"
@@ -55,7 +56,7 @@ function AddBookPage() {
           </select>
         </div>
 
-        <div className="form-control">
+        <div className={styles.formControl}>
           <label htmlFor="description">Description</label>
           <textarea
             id="description"
@@ -65,7 +66,7 @@ function AddBookPage() {
           />
         </div>
 
-        <div className="form-control">
+        <div className={styles.formControl}>
           <label htmlFor="coverImageURL">Book Cover Image URL</label>
           <input
             type="url"
@@ -75,7 +76,7 @@ function AddBookPage() {
           />
         </div>
 
-        <div className="form-control">
+        <div className={styles.formControl}>
           <label htmlFor="condition">Condition</label>
           <select
             id="condition"
@@ -94,11 +95,11 @@ function AddBookPage() {
         </div>
 
         {data?.message && (
-          <p className="form-error">{data.message}</p>
+          <p className={styles.formError}>{data.message}</p>
         )}
 
-        <div className="form-actions">
-          <Link to="/browse_books" className="cancel-button">
+        <div className={styles.formActions}>
+          <Link to="/browse_books" className={styles.cancelButton}>
             Cancel
           </Link>
 

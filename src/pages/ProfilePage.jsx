@@ -1,6 +1,6 @@
-import { API_URL } from '../App.jsx';
-import { useLoaderData, Link, useRouteLoaderData } from 'react-router-dom';
+import { Link, useLoaderData, useRouteLoaderData } from 'react-router-dom';
 import BookCard from '../components/BookCard.jsx';
+import styles from './ProfilePage.module.css';
 
 function ProfilePage() {
   const books = useRouteLoaderData('root');
@@ -15,52 +15,66 @@ function ProfilePage() {
   const waitlist = [];
 
   return (
-    <section className="profile-page">
-      <div className="profile-header">
+    <section className={styles.profilePage}>
+      <div className={styles.profileHeader}>
         <h1>My Profile</h1>
         <h2>{user.displayName}</h2>
         <p>{user.email}</p>
       </div>
 
-      <div className="profile-section">
+      <div className={styles.profileSection}>
         <h3>My Book Activity</h3>
-        <div className="profile-stats">
-          <div className="profile-stat">
-            <span>{favoriteIds.length}</span>
-            <p>Favorites</p>
+
+        <div className={styles.profileStats}>
+          <div className={styles.profileStat}>
+            <span>0</span>
+            <p>Books Shared</p>
           </div>
 
-          <div className="profile-stat">
+          <div className={styles.profileStat}>
             <span>0</span>
             <p>Books Borrowed</p>
           </div>
 
-          <div className="profile-stat">
+          <div className={styles.profileStat}>
             <span>0</span>
             <p>Books Reserved</p>
           </div>
         </div>
       </div>
 
-      <div className="profile-section">
+      <div className={styles.profileSection}>
         <h3>My Favorites</h3>
+
         {favoriteBooks.length > 0 ? (
-          <div className="favorite-books-grid">
+          <div className={styles.favoriteBooksGrid}>
             {favoriteBooks.map((book) => (
-              <BookCard key={book.id} book={book} includeLink={false} />
+              <BookCard
+                key={book.id}
+                book={book}
+                includeLink={false}
+                compact={true}
+              />
             ))}
           </div>
         ) : (
           <p>You haven't added any favorite books yet.</p>
         )}
+
       </div>
 
-      <div className="profile-section">
+      <div className={styles.profileSection}>
         <h3>My Waitlist</h3>
+
         {waitlist.length > 0 ? (
-          <div className="favorite-books-grid">
+          <div className={styles.favoriteBooksGrid}>
             {waitlist.map((book) => (
-              <BookCard key={book.id} book={book} includeLink={false} />
+              <BookCard
+                key={book.id}
+                book={book}
+                includeLink={false}
+                compact={true}
+              />
             ))}
           </div>
         ) : (
@@ -68,11 +82,11 @@ function ProfilePage() {
         )}
       </div>
 
-      <div className="profile-actions">
-        <Link to="/browse_books/add" className="button">
+      <div className={styles.profileActions}>
+        <Link to="/browse_books/add" >
           Add a Book
         </Link>
-        <Link to="/browse_books" className="button button-secondary">
+        <Link to="/browse_books" className={styles.secondary}>
           Browse Books
         </Link>
       </div>
@@ -81,5 +95,3 @@ function ProfilePage() {
 }
 
 export default ProfilePage;
-
-// USER PROFILE LOADER

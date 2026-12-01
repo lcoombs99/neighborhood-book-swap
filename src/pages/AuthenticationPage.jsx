@@ -1,5 +1,6 @@
 import { Form, Link, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
+import styles from './AuthenticationPage.module.css';
 
 function AuthenticationPage() {
   const isSubmitting = navigation.state === 'submitting';
@@ -10,8 +11,8 @@ function AuthenticationPage() {
 // TODO:  Form only. no actions or authentication
 
   return (
-    <section className="auth-section">
-      <div className="auth-header">
+    <section className={styles.authSection}>
+      <div className={styles.authHeader}>
         <h1>{isLoggedIn ? 'Welcome Back!' : 'Join Our Community'}</h1>
         <p>
           {isLoggedIn
@@ -20,13 +21,13 @@ function AuthenticationPage() {
         </p>
       </div>
 
-      <Form method="POST" className="auth-form">
-        <div className="form-control">
+      <Form method="POST" className={styles.authForm}>
+        <div className={styles.formControl}>
           <label htmlFor="email">Email Address</label>
-          <input id="email" type="email" name="email" required/>
+          <input id="email" type="email" name="email" required />
         </div>
 
-        <div className="form-control">
+        <div className={styles.formControl}>
           <label htmlFor="password">Password</label>
           <input
             id="password"
@@ -37,7 +38,7 @@ function AuthenticationPage() {
           />
         </div>
 
-        <div className="form-action">
+        <div className={styles.formAction}>
           <button
             type="submit"
             disabled={isSubmitting || (!isLoggedIn && password.length < 6)}

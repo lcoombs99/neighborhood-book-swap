@@ -1,5 +1,6 @@
 import { Link, useFetcher, useRouteLoaderData, useParams } from 'react-router-dom';
 import { conditions, genres } from '../data/bookOptions.js';
+import styles from './EditBookPage.module.css';
 
 function EditBookPage() {
   const { bookId } = useParams();
@@ -9,10 +10,10 @@ function EditBookPage() {
   const isSubmitting = fetcher.state === 'submitting';
 
   return (
-    <section>
+    <section className={styles.editBookPage}>
       <h1>Edit Book</h1>
 
-      <fetcher.Form method="patch" className="edit-book-form">
+      <fetcher.Form method="patch" className={styles.editBookForm}>
         <label htmlFor="title">Title</label>
         <input
           id="title"
@@ -76,15 +77,22 @@ function EditBookPage() {
         </select>
 
         {fetcher.data?.message && (
-          <p className="error-message">{fetcher.data.message}</p>
+          <p className={styles.errorMessage}>
+            {fetcher.data.message}
+          </p>
         )}
 
         {fetcher.data?.success && (
-          <p>Book updated successfully!</p>
+          <p className={styles.successMessage}>
+            Book updated successfully!
+          </p>
         )}
 
-        <div className="form-actions">
-          <Link to={`/browse_books/${bookId}`} className="cancel-button">
+        <div className={styles.formActions}>
+          <Link
+            to={`/browse_books/${bookId}`}
+            className={styles.cancelButton}
+          >
             Cancel
           </Link>
 

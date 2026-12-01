@@ -3,6 +3,7 @@ import { Link, useRouteLoaderData } from 'react-router-dom';
 import BookCard from '../components/BookCard';
 import BookListFilters from '../components/BookListFilters.jsx';
 import { genres } from '../data/bookOptions.js';
+import styles from './BrowseBooksPage.module.css'
 
 function BrowseBooksPage() {
   const booksArray = useRouteLoaderData('root');
@@ -36,8 +37,9 @@ function BrowseBooksPage() {
   });
 
   return (
-    <section>
-      <h1>Browse Available Books</h1>
+    <section className={styles.browsePage}>
+      <h1 className={styles.pageTitle}>Browse Available Books</h1>
+
       <BookListFilters
         availability={availability}
         setAvailability={setAvailability}
@@ -51,7 +53,7 @@ function BrowseBooksPage() {
       <p>{filteredBooks.length} books found</p>
 
       {filteredBooks.length > 0 ? (
-        <div className="book-list">
+        <div className={styles.bookList}>
           {filteredBooks.map((book) => (
             <BookCard key={book.id} book={book}/>
           ))}
@@ -60,11 +62,9 @@ function BrowseBooksPage() {
         <p>No books match your filters. Try changing your search.</p>
       )}
 
-      <hr/>
-
-      <div className="browse-actions">
+      <div className={styles.browseActions}>
         <p>Have a book you'd like to share with the community?</p>
-        <Link to="/browse_books/add" className="button">
+        <Link to="/browse_books/add" className={styles.addBookLink}>
           + Add a Book
         </Link>
       </div>

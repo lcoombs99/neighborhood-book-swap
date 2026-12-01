@@ -1,9 +1,10 @@
 import { genres } from '../data/bookOptions';
+import styles from './BookListFilters.module.css';
 
 function BookListFilters({ availability, setAvailability, genre, setGenre, searchTerm, setSearchTerm, genreCounts }) {
 
   return (
-    <div className="book-filters">
+    <div className={styles.filters}>
       <input
         type="text"
         placeholder="Search by title or author..."

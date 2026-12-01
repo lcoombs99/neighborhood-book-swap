@@ -1,0 +1,124 @@
+/* profile page */
+.profilePage {
+    max-width: 850px;
+    margin: 2rem auto;
+}
+
+/* Profile headings */
+.profileHeader {
+    text-align: center;
+    padding: 2rem;
+    background: var(--color-navy);
+    border-radius: 12px;
+    color: var(--color-background);
+    margin-bottom: 2rem;
+}
+
+.profileHeader h1,
+.profileHeader h2,
+.profileHeader p {
+    color: var(--color-background);
+}
+
+.profileHeader h1 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.profileHeader h2 {
+    margin: 0.75rem 0;
+    font-size: 2rem;
+}
+
+.profileHeader p {
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* Profile content sections */
+.profileSection {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.profileSection h3 {
+    margin-top: 0;
+    color: var(--color-navy);
+}
+
+/* Activity statistics */
+.profileStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    text-align: center;
+}
+
+.profileStat {
+    background: var(--color-background);
+    padding: 1.25rem 0.5rem;
+    border-radius: 8px;
+}
+
+.profileStat span {
+    display: block;
+    color: var(--color-sage);
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.profileStat p {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+}
+
+/* Profile action links */
+.profileActions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.profileActions a {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-sage);
+    color: var(--color-text-light);
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.profileActions a:hover {
+    background: var(--color-sage-dark);
+}
+
+.profileActions .secondary {
+    background: var(--color-navy);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .profileStats {
+        grid-template-columns: 1fr;
+    }
+
+    .profileHeader {
+        padding: 1.5rem;
+    }
+}
+
+/* grid: favorite books */
+.favoriteBooksGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}

@@ -1,0 +1,38 @@
+.homeSection {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 3px 10px var(--color-shadow);
+}
+
+.subtitle {
+    color: var(--color-sage);
+    font-weight: 600;
+    margin-top: 0;
+}
+
+.description {
+    max-width: 650px;
+}
+
+/* 'Browse Books' link styled like a button */
+.browseButton {
+    display: inline-block;
+    background-color: var(--color-sage);
+    color: var(--color-text-light);
+    border: none;
+    border-radius: 7px;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.browseButton:hover {
+    background-color: var(--color-sage-dark);
+    transform: translateY(-1px);
+}
