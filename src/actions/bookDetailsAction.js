@@ -6,7 +6,7 @@ const token = 'token';
 
 export async function bookDetailsAction({ request, params }) {
   const formData = await request.formData(); // gets hidden 'intent' field
-  const intent = formData.get('intent'); // Identify form intent to determine correct operation
+  const intent = formData.get('intent'); // Identify form using 'intent' to determine correct operation
 
   // ----------------  BORROW BOOK --------------------
 
@@ -107,7 +107,12 @@ export async function bookDetailsAction({ request, params }) {
     return { message: 'Book successfully returned!' };
   }
 
-  // ------------- DELETE BOOK---------------
+  // ---------------- ADD BOOK TO FAVORITES -----------------
+
+  // ------------- REMOVE BOOK FROM FAVORITES ---------------
+
+
+  // ---------------- DELETE BOOK ---------------------------
 
   if (intent === 'delete') {
     const url = token

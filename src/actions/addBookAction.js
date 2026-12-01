@@ -22,7 +22,6 @@ export async function addBookAction({ request }) {
   if (!bookData.title || !bookData.author || !bookData.genre) {
     return { message: 'Please complete the required book information.' };
   }
-  console.log(bookData);
 
   try {
 

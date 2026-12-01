@@ -6,7 +6,6 @@ function useUserBooks(books, user) {
     ? user.favorites
     : Object.values(user.favorites || {});
 
-  console.log(favorites);
 // useMemo caches our filtered collections until their dependencies change
   const borrowedBooks = useMemo(() => {
     return books.filter(
