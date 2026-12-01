@@ -11,7 +11,8 @@ function MainNavigation() {
             </NavLink>
           </li>
           <li>
-            <NavLink to="/browse_books" end>
+            {/* removed 'end' so that 'Browse' link stays highlighted when navigating to book details*/}
+            <NavLink to="/browse_books">
               Browse
             </NavLink>
           </li>
