@@ -7,11 +7,16 @@ import ErrorPage from './pages/ErrorPage';
 import HomePage from './pages/HomePage';
 import AuthenticationPage from './pages/AuthenticationPage';
 import BrowseBooksPage from './pages/BrowseBooksPage';
-import BookDetailsPage, { bookDetailsLoader } from './pages/BookDetailsPage';
+import BookDetailsPage from './pages/BookDetailsPage';
 import BookRequestPage from './pages/BookRequestPage';
-import ProfilePage, { userProfileLoader } from './pages/ProfilePage';
+import ProfilePage from './pages/ProfilePage';
 import EditBookPage from './pages/EditBookPage';
-import AddBookPage, { addBookAction } from './pages/AddBookPage';
+import AddBookPage from './pages/AddBookPage';
+import { userProfileLoader } from './loaders/userProfileLoader.js';
+import { addBookAction } from './actions/addBookAction.js';
+import { bookDetailsLoader } from './loaders/bookDetailsLoader.js';
+import { deleteBookAction } from './actions/deleteBookAction.js';
+import { editBookAction } from './actions/editBookAction.js';
 
 export const API_URL = 'https://neighborhood-book-swap-default-rtdb.firebaseio.com/';
 
@@ -56,11 +61,13 @@ const router = createBrowserRouter([
             children: [
               {
                 index: true,
-                element: <BookDetailsPage/>
+                element: <BookDetailsPage/>,
+                action: deleteBookAction
               },
               {
                 path: 'edit',
-                element: <EditBookPage/>
+                element: <EditBookPage/>,
+                action: editBookAction
               }
             ] //end of Book-detail children
           }

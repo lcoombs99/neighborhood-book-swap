@@ -656,3 +656,131 @@ p.book-description {
   color: #b42318;
   font-weight: 600;
 }
+
+/* ---------- Book Actions (Details Page) ---------- */
+
+.book-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.book-actions .button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  background-color: #718d78;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.book-actions form {
+  margin: 0;
+}
+
+.book-actions button {
+  background-color: #a34f4f;
+}
+
+.book-actions button:hover {
+  background-color: #873d3d;
+}
+
+
+/* ---------- Add & Edit Book Forms ---------- */
+
+.add-book-form,
+.edit-book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 600px;
+  margin: 2rem auto;
+}
+
+.add-book-form label,
+.edit-book-form label {
+  font-weight: 600;
+  color: #26394a;
+  margin-top: 0.5rem;
+}
+
+.add-book-form input,
+.add-book-form select,
+.add-book-form textarea,
+.edit-book-form input,
+.edit-book-form select,
+.edit-book-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d5d5d0;
+  border-radius: 6px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.add-book-form textarea,
+.edit-book-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+
+/* ---------- Form Buttons ---------- */
+
+.add-book-form > button,
+.edit-book-form > button,
+.form-actions button {
+  padding: 0.8rem 1.25rem;
+  border: none;
+  border-radius: 7px;
+  background: #718d78;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-book-form > button:hover,
+.edit-book-form > button:hover,
+.form-actions button:hover {
+  background: #59745f;
+}
+
+.add-book-form > button:disabled,
+.edit-book-form > button:disabled,
+.form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ---------- Edit Form actions (Save & Cancel buttons) ---------- */
+
+.form-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form-actions button {
+  margin-top: 0;
+}
+
+.form-actions .cancel-button {
+  display: inline-block;
+  padding: 0.8rem 1.25rem;
+  border: 1px solid #718d78;
+  border-radius: 7px;
+  color: #718d78;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.form-actions .cancel-button:hover {
+  background: #f0f3ef;
+}

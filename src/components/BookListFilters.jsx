@@ -1,4 +1,6 @@
-function BookListFilters({ availability, setAvailability, genre, setGenre, searchTerm, setSearchTerm, genres }) {
+import { genres } from '../data/bookOptions';
+
+function BookListFilters({ availability, setAvailability, genre, setGenre, searchTerm, setSearchTerm, genreCounts }) {
 
   return (
     <div className="book-filters">
@@ -21,12 +23,13 @@ function BookListFilters({ availability, setAvailability, genre, setGenre, searc
 
       <select
         value={genre}
-        onChange={(e) => setGenre(e.target.value)}
+        onChange={(event) => setGenre(event.target.value)}
       >
         <option value="all">All Genres</option>
-        {genres.map((genre) => (
-          <option key={genre} value={genre}>
-            {genre}
+
+        {genres.map((genreOption) => (
+          <option key={genreOption} value={genreOption}>
+            {genreOption} ({genreCounts[genreOption] || 0})
           </option>
         ))}
       </select>

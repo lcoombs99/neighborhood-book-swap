@@ -1,8 +1,12 @@
-import { useRouteLoaderData } from 'react-router-dom';
+import { Form, Link, redirect, useNavigation, useRouteLoaderData } from 'react-router-dom';
 import { API_URL } from '../App.jsx';
 
 function BookDetailsPage() {
   const book = useRouteLoaderData("book-detail");
+  const navigation = useNavigation();
+  const isDeleting = navigation.state === 'submitting';
+
+  // TODO: Add To Favorites button. needs logged in user information
 
   return (
     <section>
@@ -23,39 +27,30 @@ function BookDetailsPage() {
         </div>
       )}
       <p className="book-description">{book.description}</p>
+
+      <div className="book-actions">
+        <Link
+          to="edit"
+          className="button"
+        >
+          Edit Book
+        </Link>
+
+        <Form
+          method="delete"
+          onSubmit={(event) => {
+            if (!window.confirm(`Are you sure you want to delete "${book.title}"?`)) {
+              event.preventDefault();
+            }
+          }}
+        >
+          <button type="submit" disabled={isDeleting}>
+            {isDeleting ? 'Deleting...' : 'Delete Book'}
+          </button>
+        </Form>
+      </div>
     </section>
   );
 }
 
 export default BookDetailsPage;
-
-// BOOK DETAILS LOADER
-export async function bookDetailsLoader({ params }) {
-  const response = await fetch(
-    `${API_URL}/books/${params.bookId}.json`
-  );
-
-  if (!response.ok) {
-    throw new Response(
-      JSON.stringify({
-        title: 'Load Error',
-        message: 'Something went wrong while retrieving this book.'
-      }),
-      { status: 500 }
-    );
-  }
-
-  const data = await response.json();
-
-  if (!data) {
-    throw new Response(
-      JSON.stringify({
-        title: 'Book not found',
-        message: 'This book may have been removed.'
-      }),
-      { status: 404 }
-    );
-  }
-
-  return data;
-}

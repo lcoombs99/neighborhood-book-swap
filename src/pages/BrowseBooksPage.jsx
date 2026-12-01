@@ -2,17 +2,25 @@ import { useState } from 'react';
 import { Link, useRouteLoaderData } from 'react-router-dom';
 import BookCard from '../components/BookCard';
 import BookListFilters from '../components/BookListFilters.jsx';
+import { genres } from '../data/bookOptions.js';
 
 function BrowseBooksPage() {
   const booksArray = useRouteLoaderData('root');
+
   const [availability, setAvailability] = useState('all');
   const [genre, setGenre] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Get a list of unique genres from the books
-  const genres = [...new Set(booksArray.map((book) => book.genre).filter(Boolean))];
+  // count books in each genre
+  const genreCounts = genres.reduce((counts, genre) => {
+    counts[genre] = booksArray.filter(
+      (book) => book.genre === genre
+    ).length;
 
-  // filters
+    return counts;
+  }, {});
+
+  // filter list of books
   const filteredBooks = booksArray.filter((book) => {
     const matchesAvailability =
       availability === 'all' || book.status === availability;
@@ -37,7 +45,7 @@ function BrowseBooksPage() {
         setGenre={setGenre}
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
-        genres={genres}
+        genreCounts={genreCounts}
       />
 
       <p>{filteredBooks.length} books found</p>
