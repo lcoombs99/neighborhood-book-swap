@@ -20,8 +20,9 @@ const BookCard = ({ book, compact = false }) => {
 
         <h4 className={styles.title}>{book.title}</h4>
 
-        <p className={styles.author}>by {book.author}</p>
-
+        {!compact && (
+          <p className={styles.author}>by {book.author}</p>
+        )}
       </article>
     </Link>
   );

@@ -82,10 +82,7 @@ function ProfilePage() {
 
       <div className={styles.profileActions}>
         <Link to="/browse_books/add">
-          Add a Book
-        </Link>
-        <Link to="/browse_books" className={styles.secondary}>
-          Browse Books
+          Share a Book
         </Link>
       </div>
     </section>
