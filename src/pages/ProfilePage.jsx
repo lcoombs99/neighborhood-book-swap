@@ -53,7 +53,6 @@ function ProfilePage() {
               <BookCard
                 key={book.id}
                 book={book}
-                includeLink={false}
                 compact={true}
               />
             ))}
@@ -72,7 +71,6 @@ function ProfilePage() {
               <BookCard
                 key={book.id}
                 book={book}
-                includeLink={false}
                 compact={true}
               />
             ))}
