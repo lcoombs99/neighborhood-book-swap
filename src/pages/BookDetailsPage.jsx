@@ -1,12 +1,18 @@
-import { Form, Link, useFetcher, useNavigation, useRouteLoaderData } from 'react-router-dom';
+import { Form, Link, useFetcher, useLoaderData, useNavigation, useRouteLoaderData } from 'react-router-dom';
 import styles from './BookDetailsPage.module.css';
 import { REMOVE_THIS_USER } from '../utils/constants.js';
+import BookReviews from '../components/BookReviews.jsx';
 
 function BookDetailsPage() {
   const book = useRouteLoaderData('book-detail');
+  const { favoriteIds, reviews } = useLoaderData();
   const navigation = useNavigation();
   const isDeleting = navigation.state === 'submitting';
+
   const fetcher = useFetcher();
+  const favoriteFetcher = useFetcher();
+
+  const isFavorite = favoriteIds.includes(book.id);
 
   const statusClasses = {
     Available: styles.available,
@@ -15,8 +21,6 @@ function BookDetailsPage() {
   };
 
   // TODO: Connect to authenticated user favorites.
-
-  // TODO: Connect Borrow  functionality.
 
   // TODO: Add review submission functionality.
 
@@ -36,11 +40,30 @@ function BookDetailsPage() {
         </span>
       </div>
 
-      {/* TODO: Authentication - verify user before allowing */}
+      {/* TODO: Authentication - verify token user before allowing */}
       <div className={styles.favoriteSection}>
-        <button type="button" className={styles.favoriteButton}>
-          ♡ Add to Favorites
-        </button>
+        <favoriteFetcher.Form method="post">
+          <input
+            type="hidden"
+            name="intent"
+            value={isFavorite ? 'removeFavorite' : 'addFavorite'}
+          />
+
+          <button
+            type="submit"
+            className={styles.favoriteButton}
+            disabled={favoriteFetcher.state !== 'idle'}          >
+            {favoriteFetcher.state === 'submitting'
+              ? 'Updating...'
+              : isFavorite
+                ? '♥ Remove from Favorites'
+                : '♡ Add to Favorites'}
+          </button>
+        </favoriteFetcher.Form>
+
+        {favoriteFetcher.data?.message && (
+          <p>{favoriteFetcher.data.message}</p>
+        )}
       </div>
 
       <div className={styles.bookDetailsContent}>
@@ -110,6 +133,7 @@ function BookDetailsPage() {
       </div>
 
       {/* TODO: Authentication - verify user before allowing/displaying */}
+      <BookReviews reviews={reviews} />
       <div className={styles.reviewActions}>
         <h3>Have you read this book?</h3>
         <p>Share your thoughts with the community!</p>

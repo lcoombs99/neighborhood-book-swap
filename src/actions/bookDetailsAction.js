@@ -107,9 +107,69 @@ export async function bookDetailsAction({ request, params }) {
     return { message: 'Book successfully returned!' };
   }
 
-  // ---------------- ADD BOOK TO FAVORITES -----------------
 
-  // ------------- REMOVE BOOK FROM FAVORITES ---------------
+  // ---------------- ADD/REMOVE FAVORITES -----------------
+
+  if (intent === 'addFavorite' || intent === 'removeFavorite') {
+    const userResponse = await fetch(
+      `${API_URL}/users/${REMOVE_THIS_USER}.json`
+    );
+
+    if (!userResponse.ok) {
+      return { message: 'Unable to retrieve your profile.' };
+    }
+
+    const user = await userResponse.json();
+
+    if (!user) {
+      return { message: 'User profile not found.' };
+    }
+
+    const favorites = Array.isArray(user.favorites)
+      ? user.favorites
+      : Object.values(user.favorites || {});
+
+    let updatedFavorites;
+
+    if (intent === 'addFavorite') {
+      if (favorites.includes(params.bookId)) {
+        return { message: 'This book is already in your favorites.' };
+      }
+
+      updatedFavorites = [...favorites, params.bookId];
+    } else {
+      updatedFavorites = favorites.filter(
+        (id) => id !== params.bookId
+      );
+    }
+
+    const response = await fetch(
+      `${API_URL}/users/${REMOVE_THIS_USER}.json`,
+      {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          favorites: updatedFavorites
+        })
+      }
+    );
+
+    if (response.status === 401) {
+      return { message: 'Unauthorized.' };
+    }
+
+    if (!response.ok) {
+      return { message: 'Unable to update your favorites.' };
+    }
+
+    return {
+      message: intent === 'addFavorite'
+        ? 'Book added to favorites!'
+        : 'Book removed from favorites!'
+    };
+  }
 
 
   // ---------------- DELETE BOOK ---------------------------
@@ -132,5 +192,4 @@ export async function bookDetailsAction({ request, params }) {
     return redirect('/browse_books');
   }
 
-  // We'll add borrow and return handling here next.
 }
