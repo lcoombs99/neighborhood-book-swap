@@ -6,8 +6,8 @@ export async function deleteBookAction({ params }) {
   const token = 'token';
 
   const url = token
-    ? `${API_URL}books/${params.bookId}.json?auth=${encodeURIComponent(token)}`
-    : `${API_URL}books/${params.bookId}.json`;
+    ? `${API_URL}/books/${params.bookId}.json?auth=${encodeURIComponent(token)}`
+    : `${API_URL}/books/${params.bookId}.json`;
 
   const response = await fetch(url, {
     method: 'DELETE'
