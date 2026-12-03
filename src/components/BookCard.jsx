@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import styles from './BookCard.module.css';
 
-const BookCard = ({ book, includeLink = true, compact = false }) => {
+const BookCard = ({ book, includeLink = 'browse', compact = false }) => {
 
   return (
     <article className={`${styles.bookCard} ${compact ? styles.compact : ''}`}>
@@ -21,14 +21,23 @@ const BookCard = ({ book, includeLink = true, compact = false }) => {
 
       <p className={styles.author}>by {book.author}</p>
 
-      {includeLink && (
+      {includeLink === 'browse' ? (
         <Link
           to={`/browse_books/${book.id}`}
           className={styles.detailsLink}
         >
           View Book Details
         </Link>
-      )}
+      ):
+      (
+        <Link
+          to={`/requested_books/${book.id}`}
+          className={styles.detailsLink}
+        >
+          View Book Details
+        </Link>
+      )
+      }
 
     </article>
   );

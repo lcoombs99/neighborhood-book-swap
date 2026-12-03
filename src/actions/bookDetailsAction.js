@@ -119,6 +119,7 @@ export async function bookDetailsAction({ request, params }) {
       ? `${API_URL}/books/${params.bookId}.json?auth=${encodeURIComponent(token)}`
       : `${API_URL}/books/${params.bookId}.json`;
 
+
     const response = await fetch(url, {
       method: 'DELETE'
     });

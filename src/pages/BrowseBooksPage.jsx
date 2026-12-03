@@ -55,18 +55,26 @@ function BrowseBooksPage() {
       {filteredBooks.length > 0 ? (
         <div className={styles.bookList}>
           {filteredBooks.map((book) => (
-            <BookCard key={book.id} book={book}/>
+            <BookCard key={book.id} book={book} />
           ))}
         </div>
       ) : (
         <p>No books match your filters. Try changing your search.</p>
       )}
+      <div >
 
-      <div className={styles.browseActions}>
-        <p>Have a book you'd like to share with the community?</p>
-        <Link to="/browse_books/add" className={styles.addBookLink}>
-          + Add a Book
-        </Link>
+        <div className={styles.browseActions}>
+          <p>Have a book you'd like to share with the community?</p>
+          <Link to="/browse_books/add" className={styles.addBookLink}>
+            + Add a Book
+          </Link>
+          <br/>
+          <p>Have a book you would like to see here?</p>
+          <Link to="/browse_books/request" className={styles.addBookLink}>
+            + Request a Book
+          </Link>
+        </div>
+        
       </div>
     </section>
   );
