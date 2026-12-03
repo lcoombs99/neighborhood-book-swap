@@ -1,12 +1,24 @@
-import { Form, Link, useFetcher, useNavigation, useRouteLoaderData } from 'react-router-dom';
+import { Form, Link, useFetcher, useLoaderData, useNavigation, useRouteLoaderData } from 'react-router-dom';
 import styles from './BookDetailsPage.module.css';
 import { REMOVE_THIS_USER } from '../utils/constants.js';
+import BookReviews from '../components/BookReviews.jsx';
+import ReviewForm from '../components/ReviewForm.jsx';
 
 function BookDetailsPage() {
   const book = useRouteLoaderData('book-detail');
+  const { favoriteIds, reviews } = useLoaderData();
   const navigation = useNavigation();
   const isDeleting = navigation.state === 'submitting';
+
   const fetcher = useFetcher();
+  const favoriteFetcher = useFetcher();
+
+  const isFavorite = favoriteIds.includes(book.id);
+
+  // TODO: Replace with logged in user
+  const existingReview = reviews.find(
+    (review) => review.userId === REMOVE_THIS_USER
+  );
 
   const statusClasses = {
     Available: styles.available,
@@ -15,8 +27,6 @@ function BookDetailsPage() {
   };
 
   // TODO: Connect to authenticated user favorites.
-
-  // TODO: Connect Borrow  functionality.
 
   // TODO: Add review submission functionality.
 
@@ -36,11 +46,31 @@ function BookDetailsPage() {
         </span>
       </div>
 
-      {/* TODO: Authentication - verify user before allowing */}
+      {/* TODO: Authentication - verify token user before allowing */}
       <div className={styles.favoriteSection}>
-        <button type="button" className={styles.favoriteButton}>
-          ♡ Add to Favorites
-        </button>
+        <favoriteFetcher.Form method="post">
+          <input
+            type="hidden"
+            name="intent"
+            value={isFavorite ? 'removeFavorite' : 'addFavorite'}
+          />
+
+          <button
+            title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+            type="submit"
+            className={styles.favoriteButton}
+            disabled={favoriteFetcher.state !== 'idle'}
+            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+            aria-pressed={isFavorite}
+          >
+            {favoriteFetcher.state === 'submitting'
+              ? '…'
+              : isFavorite
+                ? '♥'
+                : '♡'}
+          </button>
+        </favoriteFetcher.Form>
+
       </div>
 
       <div className={styles.bookDetailsContent}>
@@ -75,7 +105,7 @@ function BookDetailsPage() {
           <div className={styles.borrowSection}>
             {book.status === 'Available' ? (
               <fetcher.Form method="post">
-                <input type="hidden" name="intent" value="borrow" />
+                <input type="hidden" name="intent" value="borrow"/>
 
                 <button
                   type="submit"
@@ -86,7 +116,7 @@ function BookDetailsPage() {
               </fetcher.Form>
             ) : book.currentBorrowerId === REMOVE_THIS_USER ? (
               <fetcher.Form method="post">
-                <input type="hidden" name="intent" value="return" />
+                <input type="hidden" name="intent" value="return"/>
 
                 <button
                   type="submit"
@@ -110,14 +140,13 @@ function BookDetailsPage() {
       </div>
 
       {/* TODO: Authentication - verify user before allowing/displaying */}
-      <div className={styles.reviewActions}>
-        <h3>Have you read this book?</h3>
-        <p>Share your thoughts with the community!</p>
+      <BookReviews reviews={reviews}/>
 
-        <button type="button">
-          + Add a Review
-        </button>
-      </div>
+      {/* TODO: Authentication check here too*/}
+      <ReviewForm
+        bookId={book.id}
+        existingReview={existingReview}
+      />
 
       {/* TODO: Authentication - verify user before allowing/displaying */}
       <div className={styles.bookActions}>
@@ -136,7 +165,7 @@ function BookDetailsPage() {
             }
           }}
         >
-          <input type="hidden" name="intent" value="delete" />
+          <input type="hidden" name="intent" value="delete"/>
 
           <button type="submit" disabled={isDeleting}>
             {isDeleting ? 'Deleting...' : 'Delete Book'}

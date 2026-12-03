@@ -16,13 +16,14 @@ import { bookDetailsLoader } from './loaders/bookDetailsLoader.js';
 import { editBookAction } from './actions/editBookAction.js';
 import { booksLoader } from './loaders/booksLoader.js';
 import { bookDetailsAction } from './actions/bookDetailsAction.js';
+import { bookDetailsPageLoader } from './loaders/bookDetailsPageLoader.js';
 
 
 const router = createBrowserRouter([
   {
-    id: 'root',
     path: '/',
     element: <RootLayout/>,
+    id: 'root',
     errorElement: <ErrorPage/>,
     loader: booksLoader,
     children: [
@@ -60,7 +61,8 @@ const router = createBrowserRouter([
               {
                 index: true,
                 element: <BookDetailsPage/>,
-                action: bookDetailsAction
+                action: bookDetailsAction,
+                loader: bookDetailsPageLoader,
               },
               {
                 path: 'edit',
