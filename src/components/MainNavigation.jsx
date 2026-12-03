@@ -18,6 +18,11 @@ function MainNavigation() {
             </NavLink>
           </li>
           <li>
+            <NavLink to="/requested_books" className={styles.link}>
+              Requested
+            </NavLink>
+          </li>
+          <li>
             <NavLink to="/profile" className={styles.link}>
               Profile
             </NavLink>

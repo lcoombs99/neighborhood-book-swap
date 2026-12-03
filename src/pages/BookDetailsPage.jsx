@@ -1,4 +1,4 @@
-import { Form, Link, useFetcher, useLoaderData, useNavigation, useRouteLoaderData } from 'react-router-dom';
+import { Form, Link, useFetcher, useLoaderData, useNavigation, useNavigate, useRouteLoaderData } from 'react-router-dom';
 import styles from './BookDetailsPage.module.css';
 import { REMOVE_THIS_USER } from '../utils/constants.js';
 import BookReviews from '../components/BookReviews.jsx';
@@ -6,6 +6,7 @@ import ReviewForm from '../components/ReviewForm.jsx';
 
 function BookDetailsPage() {
   const book = useRouteLoaderData('book-detail');
+  const navigate = useNavigate();
   const { favoriteIds, reviews } = useLoaderData();
   const navigation = useNavigation();
   const isDeleting = navigation.state === 'submitting';
@@ -25,6 +26,9 @@ function BookDetailsPage() {
     Borrowed: styles.borrowed
     // Reserved: styles.reserved
   };
+  function returnHandler (){
+    navigate('..');
+  }
 
   // TODO: Connect to authenticated user favorites.
 
@@ -36,6 +40,10 @@ function BookDetailsPage() {
     <section className={styles.bookDetails}>
 
       <div className={styles.bookDetailsHeader}>
+        <button type="button" onClick={returnHandler}>
+           &lt; Return
+        </button>
+          
         <div>
           <h1>{book.title}</h1>
           <p className={styles.bookAuthor}>By: {book.author}</p>
@@ -44,6 +52,7 @@ function BookDetailsPage() {
         <span className={`${styles.statusBadge} ${statusClass}`}>
           {book.status}
         </span>
+        
       </div>
 
       {/* TODO: Authentication - verify token user before allowing */}

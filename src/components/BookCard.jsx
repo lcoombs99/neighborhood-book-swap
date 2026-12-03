@@ -2,9 +2,11 @@
 import { Link } from 'react-router-dom';
 import styles from './BookCard.module.css';
 
-const BookCard = ({ book, compact = false }) => {
+const BookCard = ({ book, includeLink, compact = false }) => {
+  const link = includeLink === 'request' ? `/requested_books/${book.id}` : `/browse_books/${book.id}`;
+
   return (
-    <Link to={`/browse_books/${book.id}`} className={styles.cardLink}>
+       <Link to={link} className={styles.cardLink}>
       <article className={`${styles.bookCard} ${compact ? styles.compact : ''}`}>
         {book.coverImageURL ? (
           <img
