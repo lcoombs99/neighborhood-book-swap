@@ -11,6 +11,8 @@ export async function editBookAction({ request, params }) {
     description: formData.get('description')?.trim() || '',
     coverImageURL: formData.get('coverImageURL')?.trim() || '',
     condition: formData.get('condition')
+    // status handled by app 'borrowing system'
+    // added by handled at time of creation
   };
 
   if (!updatedBook.title || !updatedBook.author || !updatedBook.genre) {
@@ -23,8 +25,8 @@ export async function editBookAction({ request, params }) {
   const token = 'token';
 
   const url = token
-    ? `${API_URL}books/${params.bookId}.json?auth=${encodeURIComponent(token)}`
-    : `${API_URL}books/${params.bookId}.json`;
+    ? `${API_URL}/books/${params.bookId}.json?auth=${encodeURIComponent(token)}`
+    : `${API_URL}/books/${params.bookId}.json`;
 
   const response = await fetch(url, {
     method: 'PATCH',

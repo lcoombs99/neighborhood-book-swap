@@ -22,14 +22,15 @@ import { requestedBooksLoader } from './loaders/requestedBooksLoader.js';
 import RequestedBookDetailsPage from './pages/requestPages/RequestedBookDetailsPage.jsx';
 import { requestDetailsLoader } from './loaders/requestDetailsLoader.js';
 import AddRequestedBookPage from './pages/requestPages/AddRequestedBookPage.jsx';
+import { bookDetailsPageLoader } from './loaders/bookDetailsPageLoader.js';
 
 
 const router = createBrowserRouter([
   {
-    id: 'root',
     path: '/',
-    element: <RootLayout />,
-    errorElement: <ErrorPage />,
+    element: <RootLayout/>,
+    id: 'root',
+    errorElement: <ErrorPage/>,
     loader: booksLoader,
     children: [
       { index: true, element: <HomePage /> },
@@ -100,8 +101,9 @@ const router = createBrowserRouter([
             children: [
               {
                 index: true,
-                element: <BookDetailsPage />,
-                action: bookDetailsAction
+                element: <BookDetailsPage/>,
+                action: bookDetailsAction,
+                loader: bookDetailsPageLoader,
               },
               {
                 path: 'edit',

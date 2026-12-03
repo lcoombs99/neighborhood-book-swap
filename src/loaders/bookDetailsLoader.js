@@ -27,5 +27,8 @@ export async function bookDetailsLoader({ params }) {
     );
   }
 
-  return data;
+  return {
+    id: params.bookId,
+    ...data
+  };
 }
