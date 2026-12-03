@@ -7,6 +7,7 @@ import ReviewForm from '../components/ReviewForm.jsx';
 function BookDetailsPage() {
   const book = useRouteLoaderData('book-detail');
   const { favoriteIds, reviews } = useLoaderData();
+  const navigate = useNavigate();
   const navigation = useNavigation();
   const isDeleting = navigation.state === 'submitting';
 
@@ -25,6 +26,9 @@ function BookDetailsPage() {
     Borrowed: styles.borrowed
     // Reserved: styles.reserved
   };
+  function returnHandler (){
+    navigate('..');
+  }
 
   // TODO: Connect to authenticated user favorites.
 
@@ -36,6 +40,10 @@ function BookDetailsPage() {
     <section className={styles.bookDetails}>
 
       <div className={styles.bookDetailsHeader}>
+        <button type="button" onClick={returnHandler}>
+           &lt; Return
+        </button>
+          
         <div>
           <h1>{book.title}</h1>
           <p className={styles.bookAuthor}>By: {book.author}</p>
@@ -44,6 +52,7 @@ function BookDetailsPage() {
         <span className={`${styles.statusBadge} ${statusClass}`}>
           {book.status}
         </span>
+        
       </div>
 
       {/* TODO: Authentication - verify token user before allowing */}

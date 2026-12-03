@@ -139,6 +139,7 @@
     font-size: 0.95rem;
     color: var(--color-text-secondary);
     line-height: 1.7;
+    white-space: pre-wrap;
 }
 
 /* Borrow / waitlist */

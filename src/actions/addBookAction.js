@@ -2,7 +2,7 @@
 import { redirect } from 'react-router-dom';
 import { API_URL, REMOVE_THIS_USER } from '../utils/constants.js';
 
-export async function addBookAction({ request }) {
+export async function addBookAction({ request, params }) {
   const formData = await request.formData();
 
   //  TODO: Needs Authentication
@@ -37,6 +37,28 @@ export async function addBookAction({ request }) {
 
     if (!response.ok) {
       return { message: 'Unable to add your book. Please try again.' };
+    }
+    const type = formData.get('type')?.trim() || '';
+
+    if (type === 'requested') {
+      // TODO: Replace with actual Authentication Token
+      const token = 'token';
+
+      const url = token
+        ? `${API_URL}/requests/${params.bookId}.json?auth=${encodeURIComponent(token)}`
+        : `${API_URL}/requests/${params.bookId}.json`;
+
+      const response = await fetch(url, {
+        method: 'DELETE'
+      });
+
+      if (!response.ok) {
+        throw new Response('Unable to delete book.', {
+          status: response.status
+        });
+      }
+      return redirect('/requested_books');
+
     }
 
     // Return to Browse Books after successful submission

@@ -11,7 +11,7 @@ function BookListFilters({ availability, setAvailability, genre, setGenre, searc
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
-
+{ availability? 
       <select
         value={availability}
         onChange={(e) => setAvailability(e.target.value)}
@@ -21,7 +21,9 @@ function BookListFilters({ availability, setAvailability, genre, setGenre, searc
         {/*<option value="Reserved">Reserved</option>*/}
         <option value="Borrowed">Borrowed</option>
       </select>
-
+      :
+      <p></p>
+}
       <select
         value={genre}
         onChange={(event) => setGenre(event.target.value)}
