@@ -6,7 +6,7 @@ import HomePage from './pages/HomePage';
 import AuthenticationPage from './pages/AuthenticationPage';
 import BrowseBooksPage from './pages/BrowseBooksPage';
 import BookDetailsPage from './pages/BookDetailsPage';
-import BookRequestPage from './pages/BookRequestPage';
+import BookRequestPage from './pages/requestPages/BookRequestPage.jsx';
 import ProfilePage from './pages/ProfilePage';
 import EditBookPage from './pages/EditBookPage';
 import AddBookPage from './pages/AddBookPage';
@@ -18,15 +18,24 @@ import { booksLoader } from './loaders/booksLoader.js';
 import { bookDetailsAction } from './actions/bookDetailsAction.js';
 import { authenticationAction } from './actions/authenticationAction.js';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import { requestBookAction } from './actions/requestBookAction.js';
+import RequestedBooksPage from './pages/requestPages/RequestedBooksPage.jsx';
+import { requestedBooksLoader } from './loaders/requestedBooksLoader.js';
+import RequestedBookDetailsPage from './pages/requestPages/RequestedBookDetailsPage.jsx';
+import { requestDetailsLoader } from './loaders/requestDetailsLoader.js';
+import AddRequestedBookPage from './pages/requestPages/AddRequestedBookPage.jsx';
+import { bookDetailsPageLoader } from './loaders/bookDetailsPageLoader.js';
+
+
 const router = createBrowserRouter([
   {
-    id: 'root',
     path: '/',
     element: <RootLayout/>,
+    id: 'root',
     errorElement: <ErrorPage/>,
     loader: booksLoader,
     children: [
-      { index: true, element: <HomePage/> },
+      { index: true, element: <HomePage /> },
       {
         path: 'authentication',
         element: <AuthenticationPage/>,
@@ -39,14 +48,49 @@ const router = createBrowserRouter([
             <ProfilePage/>
           </ProtectedRoute>
         ),
+
         loader: userProfileLoader
+      },
+      {
+        path: 'requested_books',
+        children: [
+          {
+            index: true,
+            id: 'requested-books',
+            element: <RequestedBooksPage />,
+            loader: requestedBooksLoader
+          },
+          {
+            path: 'request',
+            element: <BookRequestPage />,
+            action: requestBookAction
+          },
+          {
+            path: ':bookId',
+            id: 'request-detail',
+            loader: requestDetailsLoader,
+            children: [
+              {
+                index: true,
+                element: <RequestedBookDetailsPage />,
+                action: bookDetailsAction
+              },
+              {
+                path: 'add',
+                element: <AddRequestedBookPage/>,
+                action: addBookAction
+              },
+            ]
+          }
+
+        ]
       },
       {
         path: 'browse_books',
         children: [
           {
             index: true,
-            element: <BrowseBooksPage/>
+            element: <BrowseBooksPage />
           },
           {
             path: 'request',
@@ -63,6 +107,8 @@ const router = createBrowserRouter([
                 <AddBookPage/>
               </ProtectedRoute>
             ),
+
+
             action: addBookAction
           },
           {
@@ -73,7 +119,8 @@ const router = createBrowserRouter([
               {
                 index: true,
                 element: <BookDetailsPage/>,
-                action: bookDetailsAction
+                action: bookDetailsAction,
+                loader: bookDetailsPageLoader,
               },
               {
                 path: 'edit',
@@ -93,7 +140,7 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
-  return <RouterProvider router={router}/>;
+  return <RouterProvider router={router} />;
 }
 
 export default App;

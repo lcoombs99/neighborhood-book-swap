@@ -5,6 +5,8 @@ import { auth } from '../firebase.js';
 export async function editBookAction({ request, params }) {
   const formData = await request.formData();
 
+  await auth.authStateReady();
+
   const user = auth.currentUser;
 
   if (!user) {
@@ -20,6 +22,8 @@ export async function editBookAction({ request, params }) {
     description: formData.get('description')?.trim() || '',
     coverImageURL: formData.get('coverImageURL')?.trim() || '',
     condition: formData.get('condition')
+    // status handled by app 'borrowing system'
+    // added by handled at time of creation
   };
 
   if (!updatedBook.title || !updatedBook.author || !updatedBook.genre) {
@@ -38,6 +42,7 @@ export async function editBookAction({ request, params }) {
       },
       body: JSON.stringify(updatedBook)
     });
+
 
     if (!response.ok) {
       return { message: 'Unable to update book. Please try again.' };

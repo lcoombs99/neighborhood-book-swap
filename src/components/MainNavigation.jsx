@@ -33,8 +33,11 @@ function MainNavigation() {
               Browse
             </NavLink>
           </li>
-
-
+          <li>
+            <NavLink to="/requested_books" className={styles.link}>
+              Requested
+            </NavLink>
+          </li>
 
           {
             !isLoading && (
@@ -54,7 +57,7 @@ function MainNavigation() {
                 </li>
 
                 <li>
-                  <button type="button" className='styles.link' onClick={handleLogout}>
+                  <button type="button" className={styles.link} onClick={handleLogout}>
                     Logout
                   </button>
                 </li>

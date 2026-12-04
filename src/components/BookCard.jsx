@@ -1,36 +1,32 @@
+
 import { Link } from 'react-router-dom';
 import styles from './BookCard.module.css';
 
-const BookCard = ({ book, includeLink = true, compact = false }) => {
+const BookCard = ({ book, includeLink, compact = false }) => {
+  const link = includeLink === 'request' ? `/requested_books/${book.id}` : `/browse_books/${book.id}`;
 
   return (
-    <article className={`${styles.bookCard} ${compact ? styles.compact : ''}`}>
+       <Link to={link} className={styles.cardLink}>
+      <article className={`${styles.bookCard} ${compact ? styles.compact : ''}`}>
+        {book.coverImageURL ? (
+          <img
+            src={book.coverImageURL}
+            alt={`Cover of ${book.title}`}
+            className={`${styles.cover} ${compact ? styles.compactCover : ''}`}
+          />
+        ) : (
+          <div className={`${styles.coverPlaceholder} ${compact ? styles.compactCover : ''}`}>
+            No cover available
+          </div>
+        )}
 
-      {book.coverImageURL ? (
-        <img
-          src={book.coverImageURL}
-          alt={`Cover of ${book.title}`}
-          className={`${styles.cover} ${compact ? styles.compactCover : ''}`}        />
-      ) : (
-        <div className={`${styles.coverPlaceholder} ${compact ? styles.compactCover : ''}`}>
-          No cover available
-        </div>
-      )}
+        <h4 className={styles.title}>{book.title}</h4>
 
-      <h4 className={styles.title}>{book.title}</h4>
-
-      <p className={styles.author}>by {book.author}</p>
-
-      {includeLink && (
-        <Link
-          to={`/browse_books/${book.id}`}
-          className={styles.detailsLink}
-        >
-          View Book Details
-        </Link>
-      )}
-
-    </article>
+        {!compact && (
+          <p className={styles.author}>by {book.author}</p>
+        )}
+      </article>
+    </Link>
   );
 };
 

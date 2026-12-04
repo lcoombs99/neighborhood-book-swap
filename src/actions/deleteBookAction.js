@@ -3,6 +3,8 @@ import { API_URL } from '../utils/constants.js';
 import { auth } from '../firebase.js';
 
 export async function deleteBookAction({ params }) {
+  await auth.authStateReady();
+  
   const user = auth.currentUser;
 
   if(!user) {
@@ -32,7 +34,7 @@ export async function deleteBookAction({ params }) {
       throw error;
     }
 
-    throw new Response('something went wrong while deleting the book.', {
+    throw new Response('Something went wrong while deleting the book.', {
       status: 500
     });
   }
