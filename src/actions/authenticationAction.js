@@ -1,5 +1,5 @@
 import { redirect } from "react-router-dom";
-
+import { API_URL } from "../utils/constants.js";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
 
@@ -19,12 +19,48 @@ export async function authenticationAction({ request}) {
     }
 
     try {
+        let userCredential;
+
         if (isSignup) {
-            await createUserWithEmailAndPassword(auth, email, password);
+            userCredential = await createUserWithEmailAndPassword(auth, email, password);
+
         } else {
-            await signInWithEmailAndPassword(auth, email, password);
+            userCredential = await signInWithEmailAndPassword(auth, email, password);
         }
+        const user = userCredential.user;
+        const token = await user.getIdToken();
+
+        const profileUrl = `${API_URL}/users/${user.uid}.json?auth=${encodeURIComponent(token)}`;
+        const profileResponse = await fetch(profileUrl);
+
+        if (!profileResponse.ok) {
+            throw new Error('Unable to retrieve user profile.');
+        }
+
+        const existingProfile = await profileResponse.json();
+
+        if (!existingProfile) {
+            const displayName = email.split('@')[0];
+
+        const createProfileResponse = await fetch(profileUrl, {
+            method: 'PUT',
+            headers: {
+            'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+            email: user.email,
+            displayName,
+            favorites: []
+            })
+        });
+
+        if (!createProfileResponse.ok) {
+            throw new Error('Unable to create user profile.');
+        }
+        }
+
         return redirect('/profile');
+
     } catch (error) {
         console.error('Authenticatioin error:', error.code, error.message);
 
@@ -39,7 +75,7 @@ export async function authenticationAction({ request}) {
         if (
             error.code === 'auth/invalid-credential' ||
             error.code === 'auth/user-not-found' ||
-            error.code === 'auth.wrong-password'
+            error.code === 'auth/wrong-password'
         ) {
             return {message: 'Incorrect email or password.'}
         }

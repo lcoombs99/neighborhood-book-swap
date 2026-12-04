@@ -11,9 +11,6 @@ function AuthenticationPage() {
   const isLoggedIn = searchParams.get('mode') !== 'signup';
   const [password, setPassword] = useState('');
 
-// TODO:  Form only. no actions or authentication
-// Authentication Added! ;)
-
   return (
     <section className={styles.authSection}>
       <div className={styles.authHeader}>

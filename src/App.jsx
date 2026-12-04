@@ -25,7 +25,7 @@ import RequestedBookDetailsPage from './pages/requestPages/RequestedBookDetailsP
 import { requestDetailsLoader } from './loaders/requestDetailsLoader.js';
 import AddRequestedBookPage from './pages/requestPages/AddRequestedBookPage.jsx';
 import { bookDetailsPageLoader } from './loaders/bookDetailsPageLoader.js';
-
+import { requestedBookDetailsAction } from './actions/requestedBookDetailsAction.js';
 
 const router = createBrowserRouter([
   {
@@ -48,7 +48,6 @@ const router = createBrowserRouter([
             <ProfilePage/>
           </ProtectedRoute>
         ),
-
         loader: userProfileLoader
       },
       {
@@ -57,12 +56,20 @@ const router = createBrowserRouter([
           {
             index: true,
             id: 'requested-books',
-            element: <RequestedBooksPage />,
+            element: (
+              <ProtectedRoute>
+                <RequestedBooksPage />
+              </ProtectedRoute>
+            ),
             loader: requestedBooksLoader
           },
           {
             path: 'request',
-            element: <BookRequestPage />,
+            element: (
+              <ProtectedRoute>
+                <BookRequestPage />
+              </ProtectedRoute>
+            ),
             action: requestBookAction
           },
           {
@@ -72,12 +79,20 @@ const router = createBrowserRouter([
             children: [
               {
                 index: true,
-                element: <RequestedBookDetailsPage />,
-                action: bookDetailsAction
+                element: (
+                  <ProtectedRoute>
+                    <RequestedBookDetailsPage />
+                  </ProtectedRoute>
+                ),
+                action: requestedBookDetailsAction
               },
               {
                 path: 'add',
-                element: <AddRequestedBookPage/>,
+                element: (
+                  <ProtectedRoute>
+                    <AddRequestedBookPage/>
+                  </ProtectedRoute>
+                  ),
                 action: addBookAction
               },
             ]
@@ -98,7 +113,8 @@ const router = createBrowserRouter([
               <ProtectedRoute>
                 <BookRequestPage/>
               </ProtectedRoute>
-              )
+              ),
+              action: requestBookAction
           },
           {
             path: 'add',
@@ -107,8 +123,6 @@ const router = createBrowserRouter([
                 <AddBookPage/>
               </ProtectedRoute>
             ),
-
-
             action: addBookAction
           },
           {

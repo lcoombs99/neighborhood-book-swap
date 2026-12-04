@@ -33,17 +33,18 @@ function MainNavigation() {
               Browse
             </NavLink>
           </li>
-          <li>
-            <NavLink to="/requested_books" className={styles.link}>
-              Requested
-            </NavLink>
-          </li>
 
           {
             !isLoading && (
               <>
               {user ? (
                 <>
+                <li>
+                  <NavLink to="/requested_books" className={styles.link}>
+                    Requested
+                  </NavLink>
+                </li>
+
                 <li>
                   <NavLink to="/profile" className={styles.link}>
                     Profile

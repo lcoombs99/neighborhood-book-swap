@@ -1,10 +1,19 @@
-import { API_URL, REMOVE_THIS_USER } from '../utils/constants.js';
+import { API_URL } from '../utils/constants.js';
+import { redirect } from 'react-router-dom';
+import { auth } from '../firebase.js';
 
 export async function userProfileLoader() {
-  // TODO: authenticate user
-  // TODO: replace hard coded 'user001' with actual userId
+  await auth.authStateReady();
+  const user = auth.currentUser;
+
+  if (!user) {
+    return redirect('/authentication?mode=login');
+  }
+
+  const token = await user.getIdToken();
+
   const response = await fetch(
-    `${API_URL}/users/${REMOVE_THIS_USER}.json`
+    `${API_URL}/users/${user.uid}.json?auth=${encodeURIComponent(token)}`
   );
 
   if (response.status === 401) {
@@ -38,5 +47,8 @@ export async function userProfileLoader() {
     );
   }
 
-  return data;
+  return {
+    ...data,
+    uid: user.uid
+  };
 }

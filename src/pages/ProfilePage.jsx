@@ -8,6 +8,9 @@ function ProfilePage() {
   const books = useRouteLoaderData('root');
   const user = useLoaderData();
 
+  console.log('Profile user:', user);
+  console.log('Root books:', books);
+
   const {
     borrowedBooks,
     favoriteBooks,

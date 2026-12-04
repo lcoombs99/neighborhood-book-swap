@@ -5,6 +5,7 @@ import { auth } from '../firebase.js';
 
 export async function addBookAction({ request, params }) {
   const formData = await request.formData();
+  await auth.authStateReady();
   const user = auth.currentUser;
 
   if (!user) {
@@ -25,7 +26,7 @@ export async function addBookAction({ request, params }) {
     addedBy: user.uid
   }
 
-  if (!bookData.title || !bookData.author || !bookData.genre) {
+  if (!bookData.title || !bookData.author || !bookData.genre || !bookData.condition) {
     return { message: 'Please complete the required book information.' };
   }
 
@@ -47,20 +48,15 @@ export async function addBookAction({ request, params }) {
     const type = formData.get('type')?.trim() || '';
 
     if (type === 'requested') {
-      // TODO: Replace with actual Authentication Token
-      const token = 'token';
+      const deleteUrl = `${API_URL}/requests/${params.bookId}.json?auth=${encodeURIComponent(token)}`;
 
-      const url = token
-        ? `${API_URL}/requests/${params.bookId}.json?auth=${encodeURIComponent(token)}`
-        : `${API_URL}/requests/${params.bookId}.json`;
-
-      const response = await fetch(url, {
+      const deleteResponse = await fetch(deleteUrl, {
         method: 'DELETE'
-      });
+      })
 
-      if (!response.ok) {
+      if (!deleteResponse.ok) {
         throw new Response('Unable to delete book.', {
-          status: response.status
+          status: deleteResponse.status
         });
       }
       return redirect('/requested_books');

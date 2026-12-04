@@ -1,29 +1,32 @@
 import { useMemo } from 'react';
-import { REMOVE_THIS_USER } from '../utils/constants.js';
 
 function useUserBooks(books, user) {
-  const favorites = Array.isArray(user.favorites)
+  const userId = user?.uid;
+
+  const favorites = Array.isArray(user?.favorites)
     ? user.favorites
     : Object.values(user.favorites || {});
 
+  const bookList = Array.isArray(books) ? books : [];
+
 // useMemo caches our filtered collections until their dependencies change
   const borrowedBooks = useMemo(() => {
-    return books.filter(
-      (book) => book.currentBorrowerId === REMOVE_THIS_USER
+    return bookList.filter(
+      (book) => book.currentBorrowerId === userId
     );
-  }, [books]);
+  }, [bookList, userId]);
 
   const sharedBooks = useMemo(() => {
-    return books.filter(
-      (book) => book.addedBy === REMOVE_THIS_USER
+    return bookList.filter(
+      (book) => book.addedBy === userId
     );
-  }, [books]);
+  }, [bookList, userId]);
 
   const favoriteBooks = useMemo(() => {
-    return books.filter(
+    return bookList.filter(
       (book) => favorites.includes(book.id)
     );
-  }, [books, favorites]);
+  }, [bookList, favorites]);
 
   const stats = {
     booksShared: sharedBooks.length,
