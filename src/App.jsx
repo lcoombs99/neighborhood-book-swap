@@ -16,8 +16,8 @@ import { bookDetailsLoader } from './loaders/bookDetailsLoader.js';
 import { editBookAction } from './actions/editBookAction.js';
 import { booksLoader } from './loaders/booksLoader.js';
 import { bookDetailsAction } from './actions/bookDetailsAction.js';
-
-
+import { authenticationAction } from './actions/authenticationAction.js';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 const router = createBrowserRouter([
   {
     id: 'root',
@@ -29,11 +29,16 @@ const router = createBrowserRouter([
       { index: true, element: <HomePage/> },
       {
         path: 'authentication',
-        element: <AuthenticationPage/>
+        element: <AuthenticationPage/>,
+        action: authenticationAction
       },
       {
         path: 'profile',
-        element: <ProfilePage/>,
+        element: (
+          <ProtectedRoute>
+            <ProfilePage/>
+          </ProtectedRoute>
+        ),
         loader: userProfileLoader
       },
       {
@@ -45,11 +50,19 @@ const router = createBrowserRouter([
           },
           {
             path: 'request',
-            element: <BookRequestPage/>
+            element: (
+              <ProtectedRoute>
+                <BookRequestPage/>
+              </ProtectedRoute>
+              )
           },
           {
             path: 'add',
-            element: <AddBookPage/>,
+            element: (
+              <ProtectedRoute>
+                <AddBookPage/>
+              </ProtectedRoute>
+            ),
             action: addBookAction
           },
           {
@@ -64,7 +77,11 @@ const router = createBrowserRouter([
               },
               {
                 path: 'edit',
-                element: <EditBookPage/>,
+                element: (
+                  <ProtectedRoute>
+                    <EditBookPage/>
+                  </ProtectedRoute>
+                ),
                 action: editBookAction
               }
             ] //end of Book-detail children

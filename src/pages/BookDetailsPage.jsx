@@ -1,12 +1,13 @@
 import { Form, Link, useFetcher, useNavigation, useRouteLoaderData } from 'react-router-dom';
 import styles from './BookDetailsPage.module.css';
-import { REMOVE_THIS_USER } from '../utils/constants.js';
+import useAuth from '../hooks/useAuth';
 
 function BookDetailsPage() {
   const book = useRouteLoaderData('book-detail');
   const navigation = useNavigation();
   const isDeleting = navigation.state === 'submitting';
   const fetcher = useFetcher();
+  const {user, isLoading} = useAuth();
 
   const statusClasses = {
     Available: styles.available,
@@ -72,8 +73,17 @@ function BookDetailsPage() {
 
           {/* TODO: Authentication - verify user before allowing/displaying */}
           {/* TODO: REMOVE Hard coded REMOVE ME USER */}
-          <div className={styles.borrowSection}>
-            {book.status === 'Available' ? (
+          
+          {isLoading ? (
+            <p>Checking authentication...</p>
+          ) : !user ? (
+            <p>
+              <Link to="/authentication?mode=login">
+                Login
+              </Link>{' '}
+              to borrow this book. 
+            </p>
+            ) : book.status === 'Available' ? (
               <fetcher.Form method="post">
                 <input type="hidden" name="intent" value="borrow" />
 
@@ -84,7 +94,7 @@ function BookDetailsPage() {
                   {fetcher.state === 'submitting' ? 'Borrowing...' : 'Borrow'}
                 </button>
               </fetcher.Form>
-            ) : book.currentBorrowerId === REMOVE_THIS_USER ? (
+            ) : book.currentBorrowerId === user?.uid ? (
               <fetcher.Form method="post">
                 <input type="hidden" name="intent" value="return" />
 
@@ -107,7 +117,6 @@ function BookDetailsPage() {
           </div>
 
         </div>
-      </div>
 
       {/* TODO: Authentication - verify user before allowing/displaying */}
       <div className={styles.reviewActions}>
@@ -119,31 +128,33 @@ function BookDetailsPage() {
         </button>
       </div>
 
-      {/* TODO: Authentication - verify user before allowing/displaying */}
-      <div className={styles.bookActions}>
 
-        <Link to="edit" className={styles.editButton}>
-          Edit Book
-        </Link>
+      {!isLoading && user && (
+        <div className={styles.bookActions}>
 
-        <Form
-          method="delete"
-          onSubmit={(event) => {
-            if (
-              !window.confirm(`Are you sure you want to delete "${book.title}"?`)
-            ) {
-              event.preventDefault();
-            }
-          }}
-        >
-          <input type="hidden" name="intent" value="delete" />
+          <Link to="edit" className={styles.editButton}>
+            Edit Book
+          </Link>
 
-          <button type="submit" disabled={isDeleting}>
-            {isDeleting ? 'Deleting...' : 'Delete Book'}
-          </button>
-        </Form>
+          <Form
+            method="delete"
+            onSubmit={(event) => {
+              if (
+                !window.confirm(`Are you sure you want to delete "${book.title}"?`)
+              ) {
+                event.preventDefault();
+              }
+            }}
+          >
+            <input type="hidden" name="intent" value="delete" />
 
-      </div>
+            <button type="submit" disabled={isDeleting}>
+              {isDeleting ? 'Deleting...' : 'Delete Book'}
+            </button>
+          </Form>
+
+        </div>
+      )}
 
     </section>
   );

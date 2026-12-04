@@ -1,14 +1,18 @@
-import { Form, Link, useSearchParams } from 'react-router-dom';
+import { Form, Link, useSearchParams, useNavigation, useActionData } from 'react-router-dom';
 import { useState } from 'react';
 import styles from './AuthenticationPage.module.css';
 
 function AuthenticationPage() {
+  const navigation = useNavigation();
+  const actionData = useActionData();
+
   const isSubmitting = navigation.state === 'submitting';
   const [searchParams] = useSearchParams();
   const isLoggedIn = searchParams.get('mode') !== 'signup';
   const [password, setPassword] = useState('');
 
 // TODO:  Form only. no actions or authentication
+// Authentication Added! ;)
 
   return (
     <section className={styles.authSection}>
@@ -37,6 +41,10 @@ function AuthenticationPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>
+
+        {actionData?.message && (
+          <p role="alert">{actionData.message}</p>
+        )}
 
         <div className={styles.formAction}>
           <button

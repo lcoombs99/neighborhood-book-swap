@@ -1,20 +1,26 @@
 import { redirect } from 'react-router-dom';
-import { API_URL, REMOVE_THIS_USER } from '../utils/constants.js';
-
-// TODO: Replace with actual Authentication Token
-const token = 'token';
+import { API_URL } from '../utils/constants.js';
+import { auth } from '../firebase.js';
 
 export async function bookDetailsAction({ request, params }) {
   const formData = await request.formData(); // gets hidden 'intent' field
   const intent = formData.get('intent'); // Identify form using 'intent' to determine correct operation
 
+  const user = auth.currentUser
+
+  if (!user) {
+    return redirect('/authentication?mode=login');
+  }
+
+  const token = await user.getIdToken();
+
+  const url = `${API_URL}/books/${params.bookId}.json?auth=${encodeURIComponent(token)}`;
+
   // ----------------  BORROW BOOK --------------------
 
   if (intent === 'borrow') {
     // Retrieve the latest book data make sure no conflict/stale data
-    const bookResponse = await fetch(
-      `${API_URL}/books/${params.bookId}.json`
-    );
+    const bookResponse = await fetch(url);
 
     if (!bookResponse.ok) {
       return { message: 'Unable to retrieve book information.' };
@@ -33,12 +39,12 @@ export async function bookDetailsAction({ request, params }) {
     // Update only borrowing information on the book
     const borrowingData = {
       status: 'Borrowed',
-      currentBorrowerId: REMOVE_THIS_USER,
+      currentBorrowerId: user.uid,
       borrowedAt: Date.now()
     };
 
     const response = await fetch(
-      `${API_URL}/books/${params.bookId}.json`,
+      url,
       {
         method: 'PATCH',
         headers: {
@@ -52,18 +58,19 @@ export async function bookDetailsAction({ request, params }) {
       return { message: 'Unable to borrow this book. Please try again.' };
     }
 
+    const updatedBook = await response.json();
+
+console.log('Borrow response:', updatedBook);
+
     return { message: 'Book successfully borrowed!' };
   }
 
   // ------------- RETURN BOOK---------------
 
   if (intent === 'return') {
-    const userId = REMOVE_THIS_USER;
 
     // Retrieve the latest book data
-    const bookResponse = await fetch(
-      `${API_URL}/books/${params.bookId}.json`
-    );
+    const bookResponse = await fetch(url);
 
     if (!bookResponse.ok) {
       return { message: 'Unable to retrieve book information.' };
@@ -78,7 +85,7 @@ export async function bookDetailsAction({ request, params }) {
     // Verify that this user borrowed the book
     if (
       book.status !== 'Borrowed' ||
-      book.currentBorrowerId !== userId
+      book.currentBorrowerId !== user.uid
     ) {
       return { message: 'You cannot return this book.' };
     }
@@ -90,7 +97,7 @@ export async function bookDetailsAction({ request, params }) {
     };
 
     const response = await fetch(
-      `${API_URL}/books/${params.bookId}.json`,
+      url,
       {
         method: 'PATCH',
         headers: {
@@ -115,10 +122,6 @@ export async function bookDetailsAction({ request, params }) {
   // ---------------- DELETE BOOK ---------------------------
 
   if (intent === 'delete') {
-    const url = token
-      ? `${API_URL}/books/${params.bookId}.json?auth=${encodeURIComponent(token)}`
-      : `${API_URL}/books/${params.bookId}.json`;
-
     const response = await fetch(url, {
       method: 'DELETE'
     });
@@ -131,6 +134,8 @@ export async function bookDetailsAction({ request, params }) {
 
     return redirect('/browse_books');
   }
+
+  return {message: 'Invalid book action.'};
 
   // We'll add borrow and return handling here next.
 }

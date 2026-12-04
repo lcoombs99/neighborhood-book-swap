@@ -1,11 +1,17 @@
 // ADD BOOK ACTION
 import { redirect } from 'react-router-dom';
-import { API_URL, REMOVE_THIS_USER } from '../utils/constants.js';
+import { API_URL } from '../utils/constants.js';
+import { auth } from '../firebase.js';
 
 export async function addBookAction({ request }) {
   const formData = await request.formData();
+  const user = auth.currentUser;
 
-  //  TODO: Needs Authentication
+  if (!user) {
+    return redirect('/authentication?mode=login');
+  }
+
+  const token = await user.getIdToken();
 
   // prepare book data for POST
   const bookData = {
@@ -16,8 +22,8 @@ export async function addBookAction({ request }) {
     coverImageURL: formData.get('coverImageURL')?.trim() || '',
     condition: formData.get('condition'),
     status: 'Available',
-    addedBy: localStorage.getItem('userId') || REMOVE_THIS_USER // TODO: REPLACE WITH REAL USER INFO
-  };
+    addedBy: user.uid
+  }
 
   if (!bookData.title || !bookData.author || !bookData.genre) {
     return { message: 'Please complete the required book information.' };
@@ -25,7 +31,7 @@ export async function addBookAction({ request }) {
 
   try {
 
-    const url = `${API_URL}/books.json`;
+    const url = `${API_URL}/books.json?auth=${encodeURIComponent(token)}`;
 
     const response = await fetch(url, {
       method: 'POST',

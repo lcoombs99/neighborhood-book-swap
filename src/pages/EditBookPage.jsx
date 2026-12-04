@@ -1,13 +1,31 @@
 import { Link, useFetcher, useRouteLoaderData, useParams } from 'react-router-dom';
 import { conditions, genres } from '../data/bookOptions.js';
+import useAuth from '../hooks/useAuth.js';
 import styles from './EditBookPage.module.css';
 
 function EditBookPage() {
+  const { user, isLoading } = useAuth();
   const { bookId } = useParams();
   const book = useRouteLoaderData('book-detail');
   const fetcher = useFetcher();
 
   const isSubmitting = fetcher.state === 'submitting';
+
+  if (isLoading) {
+    return <p>Checking authentication...</p>
+  }
+
+  if (!user) {
+    return(
+      <section className={styles.editBookPage}>
+          <h1>Login Required</h1>
+          <p>You must be logged in to edit a book</p>
+          <link to="/authentication?mode=login"> 
+            Login to Continue
+          </link>
+      </section>
+    )
+  }
 
   return (
     <section className={styles.editBookPage}>

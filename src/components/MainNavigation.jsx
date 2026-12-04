@@ -1,6 +1,22 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { signOut } from 'firebase/auth';
+import { auth } from '../firebase';
+import useAuth from '../hooks/useAuth';
 import styles from './MainNavigation.module.css'
+
 function MainNavigation() {
+
+  const { user, isLoading } = useAuth();
+  const navigate = useNavigate();
+  
+  async function handleLogout() {
+    try {
+      await signOut(auth);
+      navigate('/');
+    } catch (error) {
+      console.error('Logout error', error)
+    }
+  }
 
   return (
     <header className={styles.header}>
@@ -17,17 +33,41 @@ function MainNavigation() {
               Browse
             </NavLink>
           </li>
-          <li>
-            <NavLink to="/profile" className={styles.link}>
-              Profile
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/authentication?mode=login" end className={styles.link}>
-              Login
-            </NavLink>
-          </li>
-          {/* logout button TODO */}
+
+
+
+          {
+            !isLoading && (
+              <>
+              {user ? (
+                <>
+                <li>
+                  <NavLink to="/profile" className={styles.link}>
+                    Profile
+                  </NavLink>
+                </li>
+                
+                <li>
+                  <NavLink to="/browse_books/add" className={styles.link}>
+                    Add a Book
+                  </NavLink>
+                </li>
+
+                <li>
+                  <button type="button" className='styles.link' onClick={handleLogout}>
+                    Logout
+                  </button>
+                </li>
+              </>
+            ) : ( 
+              <li>
+                <NavLink to="/authentication?mode=login" end className={styles.link}>
+                  Login
+                </NavLink>
+              </li>
+            )}
+          </>
+          )}
         </ul>
       </nav>
     </header>
