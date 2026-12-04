@@ -1,9 +1,14 @@
-import { API_URL, REMOVE_THIS_USER } from '../utils/constants.js';
+import { API_URL } from '../utils/constants.js';
+import { auth } from '../firebase.js';
 
 export async function bookDetailsPageLoader({ params }) {
   // Promise.all: request at same time and wait for both to complete
+  await auth.authStateReady();
+  const loggedInUser = auth.currentUser;
+  const token = await loggedInUser.getIdToken();
+
   const [userResponse, reviewsResponse] = await Promise.all([
-    fetch(`${API_URL}/users/${REMOVE_THIS_USER}.json`),
+    fetch(`${API_URL}/users/${loggedInUser.uid}.json?auth=${encodeURIComponent(token)}`),
     fetch(`${API_URL}/reviews/${params.bookId}.json`)
   ]);
 
@@ -13,18 +18,18 @@ export async function bookDetailsPageLoader({ params }) {
     });
   }
 
-  const user = await userResponse.json();
-  const reviewsData = await reviewsResponse.json();
+  const userResponseData = await userResponse.json();
+  const reviewsResponseData = await reviewsResponse.json();
 
-  if (!user) {
+  if (!userResponseData) {
     throw new Response('User not found.', { status: 404 });
   }
 
-  const favoriteIds = Array.isArray(user.favorites)
-    ? user.favorites
-    : Object.values(user.favorites || {});
+  const favoriteIds = Array.isArray(userResponseData.favorites)
+    ? userResponseData.favorites
+    : Object.values(userResponseData.favorites || {});
 
-  const reviews = Object.entries(reviewsData || {}).map(
+  const reviews = Object.entries(reviewsResponseData || {}).map(
     ([userId, review]) => ({
       userId,
       ...review

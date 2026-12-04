@@ -1,38 +1,44 @@
-import { Form, Link, useFetcher, useLoaderData, useNavigation, useNavigate, useRouteLoaderData } from 'react-router-dom';
+import {
+  Form,
+  Link,
+  useFetcher,
+  useLoaderData,
+  useNavigation,
+  useNavigate,
+  useRouteLoaderData
+} from 'react-router-dom';
+
 import styles from './BookDetailsPage.module.css';
-import { REMOVE_THIS_USER } from '../utils/constants.js';
+import useAuth from '../hooks/useAuth';
 import BookReviews from '../components/BookReviews.jsx';
 import ReviewForm from '../components/ReviewForm.jsx';
 
 function BookDetailsPage() {
   const book = useRouteLoaderData('book-detail');
   const navigate = useNavigate();
-  const { favoriteIds, reviews } = useLoaderData();
+  const { favoriteIds = [], reviews = [] } = useLoaderData();
   const navigation = useNavigation();
   const isDeleting = navigation.state === 'submitting';
 
   const fetcher = useFetcher();
   const favoriteFetcher = useFetcher();
 
+  const { user, isLoading } = useAuth();
+
   const isFavorite = favoriteIds.includes(book.id);
 
-  // TODO: Replace with logged in user
   const existingReview = reviews.find(
-    (review) => review.userId === REMOVE_THIS_USER
+    (review) => review.userId === user?.uid
   );
 
   const statusClasses = {
     Available: styles.available,
     Borrowed: styles.borrowed
-    // Reserved: styles.reserved
   };
-  function returnHandler (){
+
+  function returnHandler() {
     navigate('..');
   }
-
-  // TODO: Connect to authenticated user favorites.
-
-  // TODO: Add review submission functionality.
 
   const statusClass = statusClasses[book.status] || '';
 
@@ -41,9 +47,9 @@ function BookDetailsPage() {
 
       <div className={styles.bookDetailsHeader}>
         <button type="button" onClick={returnHandler}>
-           &lt; Return
+          &lt; Return
         </button>
-          
+
         <div>
           <h1>{book.title}</h1>
           <p className={styles.bookAuthor}>By: {book.author}</p>
@@ -52,35 +58,38 @@ function BookDetailsPage() {
         <span className={`${styles.statusBadge} ${statusClass}`}>
           {book.status}
         </span>
-        
       </div>
 
-      {/* TODO: Authentication - verify token user before allowing */}
-      <div className={styles.favoriteSection}>
-        <favoriteFetcher.Form method="post">
-          <input
-            type="hidden"
-            name="intent"
-            value={isFavorite ? 'removeFavorite' : 'addFavorite'}
-          />
+      {!isLoading && user && (
+        <div className={styles.favoriteSection}>
+          <favoriteFetcher.Form method="post">
+            <input
+              type="hidden"
+              name="intent"
+              value={isFavorite ? 'removeFavorite' : 'addFavorite'}
+            />
 
-          <button
-            title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-            type="submit"
-            className={styles.favoriteButton}
-            disabled={favoriteFetcher.state !== 'idle'}
-            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-            aria-pressed={isFavorite}
-          >
-            {favoriteFetcher.state === 'submitting'
-              ? '…'
-              : isFavorite
-                ? '♥'
-                : '♡'}
-          </button>
-        </favoriteFetcher.Form>
+            <button
+              title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+              type="submit"
+              className={styles.favoriteButton}
+              disabled={favoriteFetcher.state !== 'idle'}
+              aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+              aria-pressed={isFavorite}
+            >
+              {favoriteFetcher.state === 'submitting'
+                ? '…'
+                : isFavorite
+                  ? '♥'
+                  : '♡'}
+            </button>
+          </favoriteFetcher.Form>
 
-      </div>
+          {favoriteFetcher.data?.message && (
+            <p>{favoriteFetcher.data.message}</p>
+          )}
+        </div>
+      )}
 
       <div className={styles.bookDetailsContent}>
 
@@ -109,79 +118,96 @@ function BookDetailsPage() {
             {book.description || 'No description provided.'}
           </p>
 
-          {/* TODO: Authentication - verify user before allowing/displaying */}
-          {/* TODO: REMOVE Hard coded REMOVE ME USER */}
-          <div className={styles.borrowSection}>
-            {book.status === 'Available' ? (
-              <fetcher.Form method="post">
-                <input type="hidden" name="intent" value="borrow"/>
+          {/* Borrow and return controls */}
+          {isLoading ? (
+            <p>Checking authentication...</p>
+          ) : !user ? (
+            <p>
+              <Link to="/authentication?mode=login">
+                Login
+              </Link>{' '}
+              to borrow this book.
+            </p>
+          ) : book.status === 'Available' ? (
+            <fetcher.Form method="post">
+              <input type="hidden" name="intent" value="borrow" />
 
-                <button
-                  type="submit"
-                  disabled={fetcher.state !== 'idle'}
-                >
-                  {fetcher.state === 'submitting' ? 'Borrowing...' : 'Borrow'}
-                </button>
-              </fetcher.Form>
-            ) : book.currentBorrowerId === REMOVE_THIS_USER ? (
-              <fetcher.Form method="post">
-                <input type="hidden" name="intent" value="return"/>
-
-                <button
-                  type="submit"
-                  disabled={fetcher.state !== 'idle'}
-                >
-                  {fetcher.state === 'submitting' ? 'Returning...' : 'Return Book'}
-                </button>
-              </fetcher.Form>
-            ) : (
-              <button type="button" disabled>
-                Currently Unavailable
+              <button
+                type="submit"
+                disabled={fetcher.state !== 'idle'}
+              >
+                {fetcher.state === 'submitting' ? 'Borrowing...' : 'Borrow'}
               </button>
-            )}
+            </fetcher.Form>
+          ) : book.currentBorrowerId === user.uid ? (
+            <fetcher.Form method="post">
+              <input type="hidden" name="intent" value="return" />
 
-            {fetcher.data?.message && (
-              <p>{fetcher.data.message}</p>
-            )}
-          </div>
+              <button
+                type="submit"
+                disabled={fetcher.state !== 'idle'}
+              >
+                {fetcher.state === 'submitting' ? 'Returning...' : 'Return Book'}
+              </button>
+            </fetcher.Form>
+          ) : (
+            <button type="button" disabled>
+              Currently Unavailable
+            </button>
+          )}
+
+          {fetcher.data?.message && (
+            <p>{fetcher.data.message}</p>
+          )}
 
         </div>
       </div>
 
-      {/* TODO: Authentication - verify user before allowing/displaying */}
-      <BookReviews reviews={reviews}/>
+      {/* Book reviews */}
+      <BookReviews reviews={reviews} />
 
-      {/* TODO: Authentication check here too*/}
-      <ReviewForm
-        bookId={book.id}
-        existingReview={existingReview}
-      />
+      {!isLoading && user ? (
+        <ReviewForm
+          bookId={book.id}
+          existingReview={existingReview}
+        />
+      ) : !isLoading ? (
+        <p>
+          <Link to="/authentication?mode=login">
+            Login
+          </Link>{' '}
+          to leave a review.
+        </p>
+      ) : null}
 
-      {/* TODO: Authentication - verify user before allowing/displaying */}
-      <div className={styles.bookActions}>
+      {!isLoading && user && (
+        <div className={styles.bookActions}>
 
-        <Link to="edit" className={styles.editButton}>
-          Edit Book
-        </Link>
+          <Link to="edit" className={styles.editButton}>
+            Edit Book
+          </Link>
 
-        <Form
-          method="delete"
-          onSubmit={(event) => {
-            if (
-              !window.confirm(`Are you sure you want to delete "${book.title}"?`)
-            ) {
-              event.preventDefault();
-            }
-          }}
-        >
-          <input type="hidden" name="intent" value="delete"/>
+          <Form
+            method="delete"
+            onSubmit={(event) => {
+              if (
+                !window.confirm(
+                  `Are you sure you want to delete "${book.title}"?`
+                )
+              ) {
+                event.preventDefault();
+              }
+            }}
+          >
+            <input type="hidden" name="intent" value="delete" />
 
-          <button type="submit" disabled={isDeleting}>
-            {isDeleting ? 'Deleting...' : 'Delete Book'}
-          </button>
-        </Form>
+            <button type="submit" disabled={isDeleting}>
+              {isDeleting ? 'Deleting...' : 'Delete Book'}
+            </button>
+          </Form>
 
-      </div>
+        </div>
+      )}
 
     </section>
   );

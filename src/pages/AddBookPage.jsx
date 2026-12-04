@@ -1,11 +1,31 @@
 import { Form, Link, useActionData, useNavigation } from 'react-router-dom';
 import { conditions, genres } from '../data/bookOptions';
+import useAuth from '../hooks/useAuth';
 import styles from './AddBookPage.module.css';
 
 function AddBookPage() {
+  const { user, isLoading } = useAuth();
   const navigation = useNavigation();
   const data = useActionData();
   const isSubmitting = navigation.state === 'submitting';
+
+  if (isLoading) {
+    return <p>Checking authentication...</p>
+  }
+
+  if (!user) {
+    return (
+      <section className={styles.addBookPage}>
+        <div className={styles.addBookHeader}>
+          <h1>Login Required</h1>
+          <p>You must be logged in to add a book to the collection</p>
+          <link to="/authentication?mode=login"> 
+            Login to Continue
+          </link>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className={styles.addBookPage}>

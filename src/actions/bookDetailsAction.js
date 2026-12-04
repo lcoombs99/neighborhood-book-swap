@@ -1,20 +1,28 @@
 import { redirect } from 'react-router-dom';
-import { API_URL, REMOVE_THIS_USER } from '../utils/constants.js';
-
-// TODO: Replace with actual Authentication Token
-const token = 'token';
+import { API_URL } from '../utils/constants.js';
+import { auth } from '../firebase.js';
 
 export async function bookDetailsAction({ request, params }) {
   const formData = await request.formData(); // gets hidden 'intent' field
   const intent = formData.get('intent'); // Identify form using 'intent' to determine correct operation
 
+  await auth.authStateReady();
+
+  const loggedInUser = auth.currentUser
+
+  if (!loggedInUser) {
+    return redirect('/authentication?mode=login');
+  }
+
+  const token = await loggedInUser.getIdToken();
+
+  const url = `${API_URL}/books/${params.bookId}.json?auth=${encodeURIComponent(token)}`;
+
   // ----------------  BORROW BOOK --------------------
 
   if (intent === 'borrow') {
     // Retrieve the latest book data make sure no conflict/stale data
-    const bookResponse = await fetch(
-      `${API_URL}/books/${params.bookId}.json`
-    );
+    const bookResponse = await fetch(url);
 
     if (!bookResponse.ok) {
       return { message: 'Unable to retrieve book information.' };
@@ -33,12 +41,12 @@ export async function bookDetailsAction({ request, params }) {
     // Update only borrowing information on the book
     const borrowingData = {
       status: 'Borrowed',
-      currentBorrowerId: REMOVE_THIS_USER,
+      currentBorrowerId: loggedInUser.uid,
       borrowedAt: Date.now()
     };
 
     const response = await fetch(
-      `${API_URL}/books/${params.bookId}.json`,
+      url,
       {
         method: 'PATCH',
         headers: {
@@ -58,12 +66,9 @@ export async function bookDetailsAction({ request, params }) {
   // ------------- RETURN BOOK---------------
 
   if (intent === 'return') {
-    const userId = REMOVE_THIS_USER;
 
     // Retrieve the latest book data
-    const bookResponse = await fetch(
-      `${API_URL}/books/${params.bookId}.json`
-    );
+    const bookResponse = await fetch(url);
 
     if (!bookResponse.ok) {
       return { message: 'Unable to retrieve book information.' };
@@ -78,7 +83,7 @@ export async function bookDetailsAction({ request, params }) {
     // Verify that this user borrowed the book
     if (
       book.status !== 'Borrowed' ||
-      book.currentBorrowerId !== userId
+      book.currentBorrowerId !== loggedInUser.uid
     ) {
       return { message: 'You cannot return this book.' };
     }
@@ -90,7 +95,7 @@ export async function bookDetailsAction({ request, params }) {
     };
 
     const response = await fetch(
-      `${API_URL}/books/${params.bookId}.json`,
+      url,
       {
         method: 'PATCH',
         headers: {
@@ -111,23 +116,22 @@ export async function bookDetailsAction({ request, params }) {
   // ---------------- ADD/REMOVE FAVORITES -----------------
 
   if (intent === 'addFavorite' || intent === 'removeFavorite') {
-    const userResponse = await fetch(
-      `${API_URL}/users/${REMOVE_THIS_USER}.json`
-    );
+    
+  const userUrl = `${API_URL}/users/${loggedInUser.uid}.json?auth=${encodeURIComponent(token)}`
+  const userResponse = await fetch(userUrl);
 
     if (!userResponse.ok) {
       return { message: 'Unable to retrieve your profile.' };
     }
 
-    const user = await userResponse.json();
+    const userResponseData = await userResponse.json();
 
-    if (!user) {
+    if (!userResponseData) {
       return { message: 'User profile not found.' };
     }
-
-    const favorites = Array.isArray(user.favorites)
-      ? user.favorites
-      : Object.values(user.favorites || {});
+    const favorites = Array.isArray(userResponseData.favorites)
+      ? userResponseData.favorites
+      : Object.values(userResponseData.favorites || {});
 
     let updatedFavorites;
 
@@ -143,18 +147,17 @@ export async function bookDetailsAction({ request, params }) {
       );
     }
 
-    const response = await fetch(
-      `${API_URL}/users/${REMOVE_THIS_USER}.json`,
-      {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          favorites: updatedFavorites
-        })
-      }
-    );
+    const response = await fetch(userUrl,
+    {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        favorites: updatedFavorites
+      })
+    });
+
 
     if (response.status === 401) {
       return { message: 'Unauthorized.' };
@@ -175,8 +178,6 @@ export async function bookDetailsAction({ request, params }) {
   // ---------------- ADD / UPDATE REVIEW -----------------
 
   if (intent === 'addReview') {
-    const userId = REMOVE_THIS_USER;
-
     const rating = Number(formData.get('rating'));
     const comment = formData.get('comment')?.trim() || '';
 
@@ -187,22 +188,22 @@ export async function bookDetailsAction({ request, params }) {
 
     // Retrieve the user's profile for their display name
     const userResponse = await fetch(
-      `${API_URL}/users/${userId}.json`
+      `${API_URL}/users/${loggedInUser.uid}.json?auth=${encodeURIComponent(token)}`
     );
 
     if (!userResponse.ok) {
       return { message: 'Unable to retrieve your profile.' };
     }
 
-    const user = await userResponse.json();
+    const profileData = await userResponse.json();
 
-    if (!user) {
+    if (!profileData) {
       return { message: 'User profile not found.' };
     }
 
     // Build the review object
     const reviewData = {
-      userDisplayName: user.displayName,
+      userDisplayName: profileData.displayName,
       rating,
       comment,
       createdAt: Date.now()
@@ -210,7 +211,7 @@ export async function bookDetailsAction({ request, params }) {
 
     // Save the review under the book ID and user ID
     const response = await fetch(
-      `${API_URL}/reviews/${params.bookId}/${userId}.json`,
+      `${API_URL}/reviews/${params.bookId}/${loggedInUser.uid}.json?auth=${encodeURIComponent(token)}`,
       {
         method: 'PUT',
         headers: {
@@ -233,11 +234,6 @@ export async function bookDetailsAction({ request, params }) {
   // ---------------- DELETE BOOK ---------------------------
 
   if (intent === 'delete') {
-    const url = token
-      ? `${API_URL}/books/${params.bookId}.json?auth=${encodeURIComponent(token)}`
-      : `${API_URL}/books/${params.bookId}.json`;
-
-
     const response = await fetch(url, {
       method: 'DELETE'
     });
@@ -251,4 +247,6 @@ export async function bookDetailsAction({ request, params }) {
     return redirect('/browse_books');
   }
 
+  return {message: 'Invalid book action.'};
+  
 }

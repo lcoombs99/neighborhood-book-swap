@@ -1,11 +1,18 @@
 // ADD BOOK ACTION
 import { redirect } from 'react-router-dom';
-import { API_URL, REMOVE_THIS_USER } from '../utils/constants.js';
+import { API_URL } from '../utils/constants.js';
+import { auth } from '../firebase.js';
 
 export async function addBookAction({ request, params }) {
   const formData = await request.formData();
+  await auth.authStateReady();
+  const user = auth.currentUser;
 
-  //  TODO: Needs Authentication
+  if (!user) {
+    return redirect('/authentication?mode=login');
+  }
+
+  const token = await user.getIdToken();
 
   // prepare book data for POST
   const bookData = {
@@ -16,16 +23,16 @@ export async function addBookAction({ request, params }) {
     coverImageURL: formData.get('coverImageURL')?.trim() || '',
     condition: formData.get('condition'),
     status: 'Available',
-    addedBy: localStorage.getItem('userId') || REMOVE_THIS_USER // TODO: REPLACE WITH REAL USER INFO
-  };
+    addedBy: user.uid
+  }
 
-  if (!bookData.title || !bookData.author || !bookData.genre) {
+  if (!bookData.title || !bookData.author || !bookData.genre || !bookData.condition) {
     return { message: 'Please complete the required book information.' };
   }
 
   try {
 
-    const url = `${API_URL}/books.json`;
+    const url = `${API_URL}/books.json?auth=${encodeURIComponent(token)}`;
 
     const response = await fetch(url, {
       method: 'POST',
@@ -41,20 +48,15 @@ export async function addBookAction({ request, params }) {
     const type = formData.get('type')?.trim() || '';
 
     if (type === 'requested') {
-      // TODO: Replace with actual Authentication Token
-      const token = 'token';
+      const deleteUrl = `${API_URL}/requests/${params.bookId}.json?auth=${encodeURIComponent(token)}`;
 
-      const url = token
-        ? `${API_URL}/requests/${params.bookId}.json?auth=${encodeURIComponent(token)}`
-        : `${API_URL}/requests/${params.bookId}.json`;
-
-      const response = await fetch(url, {
+      const deleteResponse = await fetch(deleteUrl, {
         method: 'DELETE'
-      });
+      })
 
-      if (!response.ok) {
+      if (!deleteResponse.ok) {
         throw new Response('Unable to delete book.', {
-          status: response.status
+          status: deleteResponse.status
         });
       }
       return redirect('/requested_books');

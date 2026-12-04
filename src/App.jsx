@@ -16,6 +16,8 @@ import { bookDetailsLoader } from './loaders/bookDetailsLoader.js';
 import { editBookAction } from './actions/editBookAction.js';
 import { booksLoader } from './loaders/booksLoader.js';
 import { bookDetailsAction } from './actions/bookDetailsAction.js';
+import { authenticationAction } from './actions/authenticationAction.js';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { requestBookAction } from './actions/requestBookAction.js';
 import RequestedBooksPage from './pages/requestPages/RequestedBooksPage.jsx';
 import { requestedBooksLoader } from './loaders/requestedBooksLoader.js';
@@ -23,7 +25,7 @@ import RequestedBookDetailsPage from './pages/requestPages/RequestedBookDetailsP
 import { requestDetailsLoader } from './loaders/requestDetailsLoader.js';
 import AddRequestedBookPage from './pages/requestPages/AddRequestedBookPage.jsx';
 import { bookDetailsPageLoader } from './loaders/bookDetailsPageLoader.js';
-
+import { requestedBookDetailsAction } from './actions/requestedBookDetailsAction.js';
 
 const router = createBrowserRouter([
   {
@@ -36,11 +38,16 @@ const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       {
         path: 'authentication',
-        element: <AuthenticationPage />
+        element: <AuthenticationPage/>,
+        action: authenticationAction
       },
       {
         path: 'profile',
-        element: <ProfilePage />,
+        element: (
+          <ProtectedRoute>
+            <ProfilePage/>
+          </ProtectedRoute>
+        ),
         loader: userProfileLoader
       },
       {
@@ -49,12 +56,20 @@ const router = createBrowserRouter([
           {
             index: true,
             id: 'requested-books',
-            element: <RequestedBooksPage />,
+            element: (
+              <ProtectedRoute>
+                <RequestedBooksPage />
+              </ProtectedRoute>
+            ),
             loader: requestedBooksLoader
           },
           {
             path: 'request',
-            element: <BookRequestPage />,
+            element: (
+              <ProtectedRoute>
+                <BookRequestPage />
+              </ProtectedRoute>
+            ),
             action: requestBookAction
           },
           {
@@ -64,12 +79,20 @@ const router = createBrowserRouter([
             children: [
               {
                 index: true,
-                element: <RequestedBookDetailsPage />,
-                action: bookDetailsAction
+                element: (
+                  <ProtectedRoute>
+                    <RequestedBookDetailsPage />
+                  </ProtectedRoute>
+                ),
+                action: requestedBookDetailsAction
               },
               {
                 path: 'add',
-                element: <AddRequestedBookPage/>,
+                element: (
+                  <ProtectedRoute>
+                    <AddRequestedBookPage/>
+                  </ProtectedRoute>
+                  ),
                 action: addBookAction
               },
             ]
@@ -86,12 +109,20 @@ const router = createBrowserRouter([
           },
           {
             path: 'request',
-            element: <BookRequestPage />,
-            action: requestBookAction
+            element: (
+              <ProtectedRoute>
+                <BookRequestPage/>
+              </ProtectedRoute>
+              ),
+              action: requestBookAction
           },
           {
             path: 'add',
-            element: <AddBookPage />,
+            element: (
+              <ProtectedRoute>
+                <AddBookPage/>
+              </ProtectedRoute>
+            ),
             action: addBookAction
           },
           {
@@ -107,7 +138,11 @@ const router = createBrowserRouter([
               },
               {
                 path: 'edit',
-                element: <EditBookPage />,
+                element: (
+                  <ProtectedRoute>
+                    <EditBookPage/>
+                  </ProtectedRoute>
+                ),
                 action: editBookAction
               }
             ] //end of Book-detail children

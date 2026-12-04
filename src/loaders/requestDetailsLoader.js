@@ -1,8 +1,19 @@
 import { API_URL } from '../utils/constants.js';
+import { redirect } from 'react-router-dom';
+import { auth } from '../firebase.js';
 
 export async function requestDetailsLoader({ params }) {
+  await auth.authStateReady();
+
+  const user = auth.currentUser;
+
+  if (!user) {
+    return redirect('/authentication?mode=login');
+  }
+  const token = await user.getIdToken();
+
   const response = await fetch(
-    `${API_URL}/requests/${params.bookId}.json`
+    `${API_URL}/requests/${params.bookId}.json?auth=${encodeURIComponent(token)}`
   );
 
   if (!response.ok) {
