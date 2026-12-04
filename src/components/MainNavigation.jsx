@@ -28,8 +28,7 @@ function MainNavigation() {
             </NavLink>
           </li>
           <li>
-            {/* removed 'end' so that 'Browse' link stays highlighted when navigating to book details*/}
-            <NavLink to="/browse_books" className={styles.link}>
+            <NavLink to="/browse_books" end className={styles.link}>
               Browse
             </NavLink>
           </li>
@@ -52,15 +51,15 @@ function MainNavigation() {
                 </li>
                 
                 <li>
-                  <NavLink to="/browse_books/add" className={styles.link}>
+                  <NavLink to="/browse_books/add" end className={styles.link}>
                     Add a Book
                   </NavLink>
                 </li>
 
                 <li>
-                  <button type="button" className={styles.link} onClick={handleLogout}>
+                  <NavLink to="/authentication?mode=login" end className={styles.link} onClick={handleLogout}>
                     Logout
-                  </button>
+                  </NavLink>
                 </li>
               </>
             ) : ( 

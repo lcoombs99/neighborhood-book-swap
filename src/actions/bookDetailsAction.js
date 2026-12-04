@@ -8,13 +8,13 @@ export async function bookDetailsAction({ request, params }) {
 
   await auth.authStateReady();
 
-  const user = auth.currentUser
+  const loggedInUser = auth.currentUser
 
-  if (!user) {
+  if (!loggedInUser) {
     return redirect('/authentication?mode=login');
   }
 
-  const token = await user.getIdToken();
+  const token = await loggedInUser.getIdToken();
 
   const url = `${API_URL}/books/${params.bookId}.json?auth=${encodeURIComponent(token)}`;
 
@@ -41,7 +41,7 @@ export async function bookDetailsAction({ request, params }) {
     // Update only borrowing information on the book
     const borrowingData = {
       status: 'Borrowed',
-      currentBorrowerId: user.uid,
+      currentBorrowerId: loggedInUser.uid,
       borrowedAt: Date.now()
     };
 
@@ -83,7 +83,7 @@ export async function bookDetailsAction({ request, params }) {
     // Verify that this user borrowed the book
     if (
       book.status !== 'Borrowed' ||
-      book.currentBorrowerId !== user.uid
+      book.currentBorrowerId !== loggedInUser.uid
     ) {
       return { message: 'You cannot return this book.' };
     }
@@ -117,22 +117,21 @@ export async function bookDetailsAction({ request, params }) {
 
   if (intent === 'addFavorite' || intent === 'removeFavorite') {
     
-  const userUrl = `${API_URL}/users/${user.uid}.json?auth=${encodeURIComponent(token)}`
+  const userUrl = `${API_URL}/users/${loggedInUser.uid}.json?auth=${encodeURIComponent(token)}`
   const userResponse = await fetch(userUrl);
 
     if (!userResponse.ok) {
       return { message: 'Unable to retrieve your profile.' };
     }
 
-    const profileData = await userResponse.json();
+    const userResponseData = await userResponse.json();
 
-    if (!profileData) {
+    if (!userResponseData) {
       return { message: 'User profile not found.' };
     }
-
-    const favorites = Array.isArray(profileData.favorites)
-      ? user.favorites
-      : Object.values(user.favorites || {});
+    const favorites = Array.isArray(userResponseData.favorites)
+      ? userResponseData.favorites
+      : Object.values(userResponseData.favorites || {});
 
     let updatedFavorites;
 
@@ -179,8 +178,6 @@ export async function bookDetailsAction({ request, params }) {
   // ---------------- ADD / UPDATE REVIEW -----------------
 
   if (intent === 'addReview') {
-    const userId = user.uid;
-
     const rating = Number(formData.get('rating'));
     const comment = formData.get('comment')?.trim() || '';
 
@@ -191,7 +188,7 @@ export async function bookDetailsAction({ request, params }) {
 
     // Retrieve the user's profile for their display name
     const userResponse = await fetch(
-      `${API_URL}/users/${userId}.json?auth=${encodeURIComponent(token)}`
+      `${API_URL}/users/${loggedInUser.uid}.json?auth=${encodeURIComponent(token)}`
     );
 
     if (!userResponse.ok) {
@@ -214,7 +211,7 @@ export async function bookDetailsAction({ request, params }) {
 
     // Save the review under the book ID and user ID
     const response = await fetch(
-      `${API_URL}/reviews/${params.bookId}/${userId}.json?auth=${encodeURIComponent(token)}`,
+      `${API_URL}/reviews/${params.bookId}/${loggedInUser.uid}.json?auth=${encodeURIComponent(token)}`,
       {
         method: 'PUT',
         headers: {
