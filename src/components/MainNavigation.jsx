@@ -27,50 +27,52 @@ function MainNavigation() {
               Home
             </NavLink>
           </li>
+
           <li>
             <NavLink to="/browse_books" end className={styles.link}>
               Browse
             </NavLink>
           </li>
 
-          {
-            !isLoading && (
-              <>
+          {!isLoading && (
+            <>
               {user ? (
                 <>
-                <li>
-                  <NavLink to="/requested_books" className={styles.link}>
-                    Requested
-                  </NavLink>
-                </li>
+                  <li>
+                    <NavLink to="/requested_books" className={styles.link}>
+                      Requested Books
+                    </NavLink>
+                  </li>
 
-                <li>
-                  <NavLink to="/profile" className={styles.link}>
-                    Profile
-                  </NavLink>
-                </li>
-                
-                <li>
-                  <NavLink to="/browse_books/add" end className={styles.link}>
-                    Add a Book
-                  </NavLink>
-                </li>
+                  <li>
+                    <NavLink to="/profile" className={styles.link}>
+                      My Profile
+                    </NavLink>
+                  </li>
 
-                <li>
-                  <NavLink to="/authentication?mode=login" end className={styles.link} onClick={handleLogout}>
-                    Logout
+                  <li className={styles.authItem}>
+                    <button
+                      type="button"
+                      className={styles.link}
+                      onClick={handleLogout}
+                    >
+                      Logout
+                    </button>
+                  </li>
+                </>
+              ) : (
+                <li className={styles.authItem}>
+                  <NavLink
+                    to="/authentication?mode=login"
+                    className={styles.link}
+                  >
+                    Login
                   </NavLink>
                 </li>
-              </>
-            ) : ( 
-              <li>
-                <NavLink to="/authentication?mode=login" end className={styles.link}>
-                  Login
-                </NavLink>
-              </li>
-            )}
-          </>
+              )}
+            </>
           )}
+
         </ul>
       </nav>
     </header>

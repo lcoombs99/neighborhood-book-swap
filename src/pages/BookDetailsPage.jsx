@@ -25,6 +25,7 @@ function BookDetailsPage() {
 
   const { user, isLoading } = useAuth();
 
+  const canManageBook = user?.uid === book.addedBy;
   const isFavorite = favoriteIds.includes(book.id);
 
   const existingReview = reviews.find(
@@ -47,7 +48,7 @@ function BookDetailsPage() {
 
       <div className={styles.bookDetailsHeader}>
         <button type="button" onClick={returnHandler}>
-          &lt; Return
+          &lt; Back
         </button>
 
         <div>
@@ -121,14 +122,7 @@ function BookDetailsPage() {
           {/* Borrow and return controls */}
           {isLoading ? (
             <p>Checking authentication...</p>
-          ) : !user ? (
-            <p>
-              <Link to="/authentication?mode=login">
-                Login
-              </Link>{' '}
-              to borrow this book.
-            </p>
-          ) : book.status === 'Available' ? (
+          ) : !user ? null : book.status === 'Available' ? (
             <fetcher.Form method="post">
               <input type="hidden" name="intent" value="borrow" />
 
@@ -163,50 +157,62 @@ function BookDetailsPage() {
         </div>
       </div>
 
-      {/* Book reviews */}
-      <BookReviews reviews={reviews} />
-
-      {!isLoading && user ? (
-        <ReviewForm
-          bookId={book.id}
-          existingReview={existingReview}
-        />
-      ) : !isLoading ? (
-        <p>
-          <Link to="/authentication?mode=login">
-            Login
-          </Link>{' '}
-          to leave a review.
-        </p>
-      ) : null}
-
-      {!isLoading && user && (
-        <div className={styles.bookActions}>
-
-          <Link to="edit" className={styles.editButton}>
-            Edit Book
-          </Link>
-
-          <Form
-            method="delete"
-            onSubmit={(event) => {
-              if (
-                !window.confirm(
-                  `Are you sure you want to delete "${book.title}"?`
-                )
-              ) {
-                event.preventDefault();
-              }
-            }}
-          >
-            <input type="hidden" name="intent" value="delete" />
-
-            <button type="submit" disabled={isDeleting}>
-              {isDeleting ? 'Deleting...' : 'Delete Book'}
-            </button>
-          </Form>
-
+      {/* Book reviews section */}
+      <section className={styles.reviewsSection}>
+        <div className={styles.sectionHeader}>
+          <h2>Reader Reviews</h2>
+          <p>See what others in the community think about this book.</p>
         </div>
+
+        <BookReviews reviews={reviews} />
+
+        <div className={styles.reviewFormSection}>
+          {!isLoading && user && (
+            <ReviewForm
+              bookId={book.id}
+              existingReview={existingReview}
+            />
+          )}
+        </div>
+      </section>
+
+      {/* book listing management */}
+      {!isLoading && canManageBook && (
+        <section className={styles.bookManagement}>
+          <div>
+            <h3>Manage This Listing</h3>
+            <p>Need to update or remove this book?</p>
+          </div>
+
+          <div className={styles.managementActions}>
+            <Link to="edit" className={styles.editButton}>
+              Edit Book
+            </Link>
+
+            <Form
+              method="delete"
+              onSubmit={(event) => {
+                if (
+                  !window.confirm(
+                    `Are you sure you want to delete "${book.title}"?`
+                  )
+                ) {
+                  event.preventDefault();
+                }
+              }}
+            >
+              <input type="hidden" name="intent" value="delete" />
+
+              <button
+                type="submit"
+                className={styles.deleteButton}
+                disabled={isDeleting}
+              >
+                {isDeleting ? 'Deleting...' : 'Delete Book'}
+              </button>
+            </Form>
+          </div>
+        </section>
       )}
 
     </section>

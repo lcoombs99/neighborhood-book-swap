@@ -1,5 +1,6 @@
 export const genres = [
   'Fantasy',
+  'Classic',
   'Children',
   'Science Fiction',
   'Mystery',
@@ -8,6 +9,7 @@ export const genres = [
   'Young Adult',
   'Holiday',
   'Nonfiction',
+  'Literature',
   'Other'
 ];
 

@@ -5,7 +5,7 @@
 }
 
 .nav {
-    max-width: 1100px;
+    max-width: 1500px;
     margin: 0 auto;
 }
 
@@ -26,6 +26,12 @@
     font-size: 0.95rem;
     padding: 0.5rem 0;
     transition: color 0.2s ease;
+
+    /* reset button defaults */
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
 }
 
 .link:hover,
@@ -35,4 +41,14 @@
 
 .link:global(.active) {
     border-bottom: 2px solid var(--color-sage-light);
+}
+
+/* for the Logout button */
+button.link:hover {
+    background-color: transparent;
+    transform: none;
+}
+
+.authItem {
+    margin-left: auto;
 }

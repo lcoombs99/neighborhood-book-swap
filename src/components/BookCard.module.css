@@ -50,8 +50,12 @@
 .author {
     margin-top: 0.25rem;
     margin-bottom: 1rem;
-    line-height: 1.7;
+    line-height: 1.5;
     color: var(--color-text-secondary);
+
+    /* Keep author names consistent in height */
+    height: 3em;
+    overflow: hidden;
 }
 
 /* Compact version for profile favorites and borrowed */

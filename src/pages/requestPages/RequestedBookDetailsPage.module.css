@@ -1,0 +1,208 @@
+
+/* Main book details card */
+.bookDetails {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 3px 10px var(--color-shadow);
+}
+
+/* Page header */
+.bookDetailsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.bookDetailsHeader h1 {
+    margin-bottom: 0.25rem;
+}
+
+.bookAuthor {
+    margin-top: 0;
+}
+
+/* Book information layout */
+.bookDetailsContent {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.bookInformation {
+    flex: 1;
+}
+
+.bookInformation h3 {
+    color: var(--color-navy);
+    margin-top: 1.5rem;
+}
+
+.bookMetadata {
+    padding: 1rem;
+    background-color: var(--color-background);
+    border-radius: 8px;
+}
+
+.bookMetadata p {
+    margin: 0.4rem 0;
+}
+
+.bookCover {
+    width: 180px;
+    max-width: 40%;
+    height: auto;
+    max-height: 270px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px var(--color-image-shadow);
+}
+
+.bookCoverPlaceholder {
+    width: 180px;
+    max-width: 40%;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-placeholder);
+    color: var(--color-text-secondary);
+    border-radius: 6px;
+    text-align: center;
+    padding: 1rem;
+}
+
+.bookDescription {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+/* Share this book link */
+.editButton {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    background-color: var(--color-sage);
+    color: white;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.editButton:hover {
+    background-color: var(--color-sage-dark);
+}
+
+/* Review section */
+.reviewActions {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: var(--color-background);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.reviewActions h3 {
+    color: var(--color-navy);
+    margin-top: 0;
+}
+
+.reviewActions p {
+    margin-bottom: 1rem;
+}
+
+/* Request management section */
+.requestManagement {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: 0 3px 10px var(--color-shadow);
+}
+
+.requestManagement h3 {
+    color: var(--color-navy);
+    margin: 0 0 0.4rem;
+}
+
+.requestManagement p {
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+/* Delete button */
+.deleteButton {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    background-color: transparent;
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger);
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.deleteButton:hover:not(:disabled) {
+    background-color: var(--color-danger);
+    color: white;
+}
+
+.deleteButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .bookDetails {
+        padding: 1.25rem;
+    }
+
+    .bookDetailsHeader {
+        flex-direction: column;
+    }
+
+    .bookDetailsContent {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .bookCover,
+    .bookCoverPlaceholder {
+        max-width: 100%;
+    }
+
+    .bookInformation {
+        width: 100%;
+    }
+
+    .requestManagement {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .editButton,
+    .deleteButton {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
