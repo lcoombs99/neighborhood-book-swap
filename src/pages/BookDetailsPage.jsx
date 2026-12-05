@@ -157,6 +157,7 @@ function BookDetailsPage() {
         </div>
       </div>
 
+
       {/* Book reviews section */}
       <section className={styles.reviewsSection}>
         <div className={styles.sectionHeader}>

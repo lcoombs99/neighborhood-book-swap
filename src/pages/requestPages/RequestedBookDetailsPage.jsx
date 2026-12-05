@@ -1,13 +1,21 @@
-import { Form, Link, useNavigation, useNavigate, useRouteLoaderData } from 'react-router-dom';
+import { Form, Link, useNavigation, useNavigate, useLoaderData, useRouteLoaderData } from 'react-router-dom';
 import styles from './RequestedBookDetailsPage.module.css';
+import ReviewForm from '../../components/ReviewForm';
+import useAuth from '../../hooks/useAuth';
+import BookReviews from '../../components/BookReviews';
 
 function RequestedBookDetailsPage() {
     const book = useRouteLoaderData('request-detail');
-    console.log(book);
+
     const navigate = useNavigate();
     const navigation = useNavigation();
-    const isDeleting = navigation.state === 'submitting';
+    const isDeleteing = navigation.state === 'submitting';
+    const { user, isLoading } = useAuth();
+    const { reviews = [] } = useLoaderData();
 
+    const existingReview = reviews.find(
+        (review) => review.userId === user?.uid
+    );
     function returnHandler() {
         navigate('..');
     }
@@ -26,7 +34,7 @@ function RequestedBookDetailsPage() {
                 </div>
                 <div>
                     <Link to="add" className={styles.editButton}>
-                       + Share This Book
+                        + Share This Book
                     </Link>
                 </div>
             </div>
@@ -60,46 +68,55 @@ function RequestedBookDetailsPage() {
                 </div>
             </div>
 
+            {/* Book reviews section */}
+            <section className={styles.reviewSection}>
+                <div className={styles.sectionHeader}>
+                    <h3>Have you read this book?</h3>
+                    <p>Share your thoughts with the community!</p>
+
+                    <BookReviews reviews={reviews} />
+
+                    <div className={styles.reviewFormSection}>
+                        {!isLoading && user && (
+                            <ReviewForm
+                                bookId={book.id}
+                                existingReview={existingReview}
+                            />
+                        )}
+                    </div>
+
+                </div>
+            </section>
             {/* TODO: Authentication - verify user before allowing/displaying */}
-            <div className={styles.reviewActions}>
-                <h3>Have you read this book?</h3>
-                <p>Share your thoughts with the community!</p>
+            <section className={styles.requestManagement}>
+                <div>
+                    <h3>Manage This Request</h3>
+                    <p>Need to remove this book request?</p>
+                </div>
 
-                <button type="button">
-                    + Add a Review
-                </button>
-            </div>
+                <Form
+                    method="delete"
+                    onSubmit={(event) => {
+                        if (
+                            !window.confirm(
+                                `Are you sure you want to delete "${book.title}" request?`
+                            )
+                        ) {
+                            event.preventDefault();
+                        }
+                    }}
+                >
+                    <input type="hidden" name="intent" value="delete" />
 
-            {/* TODO: Authentication - verify user before allowing/displaying */}
-          <section className={styles.requestManagement}>
-            <div>
-              <h3>Manage This Request</h3>
-              <p>Need to remove this book request?</p>
-            </div>
-
-            <Form
-              method="delete"
-              onSubmit={(event) => {
-                if (
-                  !window.confirm(
-                    `Are you sure you want to delete "${book.title}" request?`
-                  )
-                ) {
-                  event.preventDefault();
-                }
-              }}
-            >
-              <input type="hidden" name="intent" value="delete" />
-
-              <button
-                type="submit"
-                className={styles.deleteButton}
-                disabled={isDeleting}
-              >
-                {isDeleting ? 'Deleting...' : 'Delete Request'}
-              </button>
-            </Form>
-          </section>
+                    <button
+                        type="submit"
+                        className={styles.deleteButton}
+                        disabled={isDeleteing}
+                    >
+                        {isDeleteing ? 'Deleting...' : 'Delete Request'}
+                    </button>
+                </Form>
+            </section>
 
         </section>
     );

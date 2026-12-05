@@ -26,6 +26,7 @@ import { requestDetailsLoader } from './loaders/requestDetailsLoader.js';
 import AddRequestedBookPage from './pages/requestPages/AddRequestedBookPage.jsx';
 import { bookDetailsPageLoader } from './loaders/bookDetailsPageLoader.js';
 import { requestedBookDetailsAction } from './actions/requestedBookDetailsAction.js';
+import { requestDetailsPageLoader } from './loaders/requestDetailsPageLoader.js';
 
 const router = createBrowserRouter([
   {
@@ -84,6 +85,7 @@ const router = createBrowserRouter([
                     <RequestedBookDetailsPage />
                   </ProtectedRoute>
                 ),
+                loader: requestDetailsPageLoader,
                 action: requestedBookDetailsAction
               },
               {
