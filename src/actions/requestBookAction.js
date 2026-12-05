@@ -45,8 +45,8 @@ export async function requestBookAction({ request }) {
       return { message: 'Unable to request your book. Please try again.' };
     }
 
-    // Return to Browse Books after successful submission
-    return redirect('/browse_books');
+    // Return to Requests Page  after successful submission
+    return redirect('/requested_books');
 
   } catch (error) {
     console.log(error);

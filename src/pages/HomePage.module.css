@@ -1,38 +1,89 @@
 .homeSection {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.heroContent {
+    width: 100%;
+    max-width: 720px;
+    padding: 4rem 2rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 12px;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    box-shadow: 0 3px 10px var(--color-shadow);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px var(--color-shadow);
+}
+
+.readSection {
+    color: var(--color-sage-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.25rem;
+}
+
+.homeSection h1 {
+    color: var(--color-navy);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    margin: 0 0 1rem;
 }
 
 .subtitle {
     color: var(--color-sage);
-    font-weight: 600;
-    margin-top: 0;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 500;
+    margin: 0 0 1.75rem;
 }
 
 .description {
-    max-width: 650px;
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.8;
 }
 
-/* 'Browse Books' link styled like a button */
 .browseButton {
     display: inline-block;
+    padding: 0.9rem 2.25rem;
     background-color: var(--color-sage);
-    color: var(--color-text-light);
-    border: none;
-    border-radius: 7px;
-    padding: 0.75rem 1.25rem;
+    color: white;
+    text-decoration: none;
     font-size: 1rem;
     font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    border-radius: 8px;
+    transition: background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .browseButton:hover {
     background-color: var(--color-sage-dark);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+}
+
+.browseButton:focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 4px;
+}
+
+.footerText {
+    margin: 1.75rem 0 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    .homeSection {
+        min-height: auto;
+        padding: 2rem 1rem;
+    }
+
+    .heroContent {
+        padding: 3rem 1.25rem;
+    }
 }

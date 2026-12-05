@@ -38,7 +38,7 @@ function BrowseBooksPage() {
 
   return (
     <section className={styles.browsePage}>
-      <h1 className={styles.pageTitle}>Browse Available Books</h1>
+      <h1 className={styles.pageTitle}>Our Neighborhood Library</h1>
 
       <BookListFilters
         availability={availability}
@@ -61,21 +61,30 @@ function BrowseBooksPage() {
       ) : (
         <p>No books match your filters. Try changing your search.</p>
       )}
-      <div >
 
-        <div className={styles.browseActions}>
-          <p>Have a book you'd like to share with the community?</p>
-          <Link to="/browse_books/add" className={styles.addBookLink}>
-            + Add a Book
+      <section className={styles.browseActions}>
+        <div className={styles.actionCard}>
+          <h3>Share a Book</h3>
+          <p>
+            Have a book you'd like to pass along?
+            Add it to our collection and share it with the community.
+          </p>
+          <Link to="/browse_books/add" className={styles.actionLink}>
+            + Share a Book
           </Link>
-          <br/>
-          <p>Have a book you would like to see here?</p>
-          <Link to="/browse_books/request" className={styles.addBookLink}>
+        </div>
+
+        <div className={styles.actionCard}>
+          <h3>Looking for a Book?</h3>
+          <p>
+            Can't find the book you're hoping to read?
+            Let the community know what you're looking for.
+          </p>
+          <Link to="/browse_books/request" className={styles.actionLink}>
             + Request a Book
           </Link>
         </div>
-        
-      </div>
+      </section>
     </section>
   );
 }

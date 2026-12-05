@@ -21,8 +21,8 @@ function ReviewForm({ bookId, existingReview }) {
 
   return (
     <section className={styles.reviewFormSection}>
-      <h3>Have you read this book?</h3>
-      <p>Share your thoughts with the community!</p>
+      {/*<h3>Have you read this book?</h3>*/}
+      {/*<p>Share your thoughts with the community!</p>*/}
 
       <button
         type="button"

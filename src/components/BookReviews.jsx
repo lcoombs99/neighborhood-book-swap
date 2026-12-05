@@ -5,7 +5,6 @@ function BookReviews({ reviews }) {
 
   return (
     <section className={styles.reviews}>
-      <h3>Community Reviews</h3>
 
       {reviews.length > 0 ? (
         <div className={styles.reviewList}>
