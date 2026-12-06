@@ -64,7 +64,7 @@ function RequestedBooksPage() {
             Can't find the book you're hoping to read?
             Submit a request and let the community know!
           </p>
-          <Link to="/browse_books/request" className={styles.actionLink}>
+          <Link to="/requested_books/request" aria-label='Request-Book' className={styles.actionLink}>
             + Request a Book
           </Link>
         </div>
