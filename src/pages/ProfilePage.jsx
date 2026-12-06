@@ -1,4 +1,3 @@
-
 import { Link, useLoaderData, useRouteLoaderData } from 'react-router-dom';
 import BookCard from '../components/BookCard.jsx';
 import useUserBooks from '../hooks/useUserBooks.js';
@@ -7,15 +6,14 @@ import styles from './ProfilePage.module.css';
 function ProfilePage() {
   const books = useRouteLoaderData('root');
   const user = useLoaderData();
-
-  console.log('Profile user:', user);
-  console.log('Root books:', books);
+  const bookList = books ? books : [];
 
   const {
     borrowedBooks,
     favoriteBooks,
+    sharedBooks,
     stats
-  } = useUserBooks(books, user);
+  } = useUserBooks(bookList, user);
 
   return (
     <section className={styles.profilePage}>
@@ -83,6 +81,23 @@ function ProfilePage() {
         )}
       </div>
 
+      <div className={styles.profileSection}>
+        <h3>My Shared Books</h3>
+
+        {favoriteBooks.length > 0 ? (
+          <div className={styles.favoriteBooksGrid}>
+            {sharedBooks.map((book) => (
+              <BookCard
+                key={book.id}
+                book={book}
+                compact={true}
+              />
+            ))}
+          </div>
+        ) : (
+          <p>You haven't shared any books yet.</p>
+        )}
+      </div>
       <div className={styles.profileActions}>
         <Link to="/browse_books/add">
           Share a Book

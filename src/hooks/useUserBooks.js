@@ -7,26 +7,24 @@ function useUserBooks(books, user) {
     ? user.favorites
     : Object.values(user.favorites || {});
 
-  const bookList = Array.isArray(books) ? books : [];
-
 // useMemo caches our filtered collections until their dependencies change
   const borrowedBooks = useMemo(() => {
-    return bookList.filter(
+    return books.filter(
       (book) => book.currentBorrowerId === userId
     );
-  }, [bookList, userId]);
+  }, [books, userId]);
 
   const sharedBooks = useMemo(() => {
-    return bookList.filter(
+    return books.filter(
       (book) => book.addedBy === userId
     );
-  }, [bookList, userId]);
+  }, [books, userId]);
 
   const favoriteBooks = useMemo(() => {
-    return bookList.filter(
+    return books.filter(
       (book) => favorites.includes(book.id)
     );
-  }, [bookList, favorites]);
+  }, [books, favorites]);
 
   const stats = {
     booksShared: sharedBooks.length,

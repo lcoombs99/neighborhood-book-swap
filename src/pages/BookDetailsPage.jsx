@@ -181,8 +181,8 @@ function BookDetailsPage() {
       {!isLoading && canManageBook && (
         <section className={styles.bookManagement}>
           <div>
-            <h3>Manage This Listing</h3>
-            <p>Need to update or remove this book?</p>
+            <h3>Manage Your Listing</h3>
+            <p>Need to update or remove your book?</p>
           </div>
 
           <div className={styles.managementActions}>
