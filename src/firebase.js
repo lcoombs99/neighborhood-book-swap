@@ -3,7 +3,7 @@ import { getAuth } from 'firebase/auth';
 import { getDatabase } from 'firebase/database';
 
 const firebaseConfig = {
-    apiKey: "AIzaSyA79-76BEU9hIMzNr6ODx3vPRMhI4BOAnY",
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
     authDomain: "neighborhood-book-swap.firebaseapp.com",
     databaseURL: "https://neighborhood-book-swap-default-rtdb.firebaseio.com",
     projectId: "neighborhood-book-swap",
@@ -16,3 +16,7 @@ const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export const database = getDatabase(app);
+
+// Chatgpt (2026) - Sam
+// Prompt: needed to hide api for security risk
+// Review: reviewed instructions and will try and remember to remember the importance of security 
