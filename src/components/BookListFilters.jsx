@@ -7,6 +7,7 @@ function BookListFilters({ availability, setAvailability, genre, setGenre, searc
     <div className={styles.filters}>
       <input
         type="text"
+        aria-label='search-input'
         placeholder="Search by title or author..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
@@ -26,6 +27,7 @@ function BookListFilters({ availability, setAvailability, genre, setGenre, searc
 }
       <select
         value={genre}
+        aria-label='genre-select'
         onChange={(event) => setGenre(event.target.value)}
       >
         <option value="all">All Genres</option>
