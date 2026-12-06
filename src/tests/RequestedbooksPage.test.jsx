@@ -19,7 +19,7 @@ const mockBookData = [{
     title: "Sunrise on the Reaping",
     author: "Suzanne Collins",
     description: "Words",
-    genre: "Distopian"
+    genre: "Young Adult"
 },
 ];
 
@@ -168,6 +168,7 @@ describe("RequestedBookPage Component", () => {
         const titleElement = await screen.findByText("Request a book you would like to see", { exact: false });
         expect(titleElement).toBeInTheDocument();
     });
+    
     test("Navigate to Details page when Book is Clicked", async () => {
         //Arrange
         renderRoute();

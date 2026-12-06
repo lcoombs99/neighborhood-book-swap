@@ -27,6 +27,9 @@ function ReviewForm({ bookId, existingReview }) {
       <button
         type="button"
         onClick={handleClick}
+        aria-label={existingReview
+          ? 'editReview'
+          : 'addReview'}
       >
         {isOpen && !isSuccess
           ? 'Cancel'
@@ -38,17 +41,18 @@ function ReviewForm({ bookId, existingReview }) {
       {isOpen && !isSuccess && (
         <fetcher.Form method="post" className={styles.reviewForm}>
 
-          <input type="hidden" name="intent" value="addReview"/>
-          <input type="hidden" name="bookId" value={bookId}/>
+          <input type="hidden" name="intent" value="addReview" />
+          <input type="hidden" name="bookId" value={bookId} />
 
           <label htmlFor="rating">Rating</label>
           <select
             id="rating"
             name="rating"
+            aria-label='select-rating'
             defaultValue={existingReview?.rating || ''}
             required
           >
-            <option value="" disabled>
+            <option value="" disabled >
               Select a rating
             </option>
             <option value="5">★★★★★ - Excellent</option>
@@ -63,6 +67,7 @@ function ReviewForm({ bookId, existingReview }) {
             id="comment"
             name="comment"
             rows="4"
+            aria-label='comment'
             defaultValue={existingReview?.comment || ''}
             placeholder="What did you think of this book?"
           />
